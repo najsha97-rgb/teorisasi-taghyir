@@ -163,7 +163,7 @@ body {
 }
 
 .brand-text .ar-badge {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.2rem;
   color: var(--gold-primary);
   -webkit-text-fill-color: var(--gold-primary);
@@ -540,7 +540,7 @@ body {
 
 .hero-card::after {
   content: 'المسار';
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   position: absolute;
   right: -10px;
   bottom: -30px;
@@ -576,7 +576,7 @@ body {
 
 /* Fon Arab Amiri untuk (المَسَار) supaya sepadan dengan tajuk Arab bab */
 .hero-ar-title {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.9rem;
   font-weight: 700;
   color: var(--gold-light);
@@ -686,7 +686,7 @@ body {
 }
 
 .ch-ar-title {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.6rem;
   color: var(--gold-light);
   direction: rtl;
@@ -782,7 +782,7 @@ body {
 .content-body .ar-poem-quote,
 .content-body .ar-quote-block,
 .content-body [dir="rtl"].arabic-text {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.35rem;
   line-height: 2.2;
   color: var(--gold-light) !important;
@@ -835,7 +835,7 @@ body {
 .quote-highlight-box :lang(ar) {
   font-style: normal !important;
   transform: none !important;
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
 }
 
 
@@ -1351,7 +1351,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
   position: absolute;
   top: -20px;
   right: 20px;
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 11rem;
   color: rgba(212, 175, 55, 0.07);
   line-height: 1;
@@ -1421,7 +1421,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 .ar-quote {
   display: block !important;
   width: 100% !important;
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-style: normal !important;
   font-weight: 400 !important;
   font-size: 1.45rem !important;
@@ -2017,7 +2017,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 }
 
 .infographic-title {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.95rem;
   color: var(--gold-light);
   margin: 6px 0;
@@ -2070,7 +2070,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 }
 
 .card-root .card-title-ar {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.6rem;
   color: var(--gold-light);
   direction: rtl;
@@ -2168,7 +2168,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 }
 
 .branch-header h4 {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.4rem;
   color: var(--gold-light);
   margin: 0;
@@ -2253,7 +2253,7 @@ body.light-theme .mobile-menu-btn:hover .menu-icon-svg {
 }
 
 .flow-card-titles .card-title-ar {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.3rem;
   color: var(--gold-light);
   direction: rtl;
@@ -2748,7 +2748,7 @@ mark.content-search-match.active-match {
 }
 
 .fn-title-text .fn-arabic-subtitle {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.05rem;
   color: var(--emerald-primary);
   line-height: 1.1;
@@ -3000,7 +3000,7 @@ mark.content-search-match.active-match {
 :lang(ar) {
   font-style: normal !important;
   transform: none !important;
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-weight: 400 !important;
   color: var(--gold-light) !important;
 }
@@ -3185,7 +3185,7 @@ mark.content-search-match.active-match {
 }
 
 .prolog-center-bismillah {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.9rem;
   color: var(--gold-light);
   line-height: 2.3;
@@ -3195,7 +3195,7 @@ mark.content-search-match.active-match {
 }
 
 .prolog-center-arabic {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.55rem;
   line-height: 2.4;
   color: var(--gold-light);
@@ -3523,7 +3523,7 @@ textarea,
 }
 
 .ch-modal-arabic {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.15rem;
   color: var(--gold-light);
   direction: rtl;
@@ -3679,7 +3679,7 @@ textarea,
 }
 
 .arabic-text-amiri-gold {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.25rem !important;
   font-weight: 400 !important;
   /* Font biasa tidak tebal supaya tasykil/baris jelas */
@@ -3693,7 +3693,7 @@ textarea,
 }
 
 .summary-arabic-quote-box .arabic-text-amiri-gold {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.45rem !important;
   font-weight: 400 !important;
   line-height: 2.2 !important;
@@ -3709,7 +3709,7 @@ textarea,
   display: inline !important;
   unicode-bidi: isolate !important;
   color: var(--gold-light, #fde047) !important;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.18em !important;
   font-style: normal !important;
   white-space: nowrap !important;
@@ -3720,7 +3720,7 @@ textarea,
   text-align: center !important;
   direction: rtl !important;
   margin: 0.85rem auto !important;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-size: 1.45rem !important;
   line-height: 2.2 !important;
@@ -3756,7 +3756,7 @@ textarea,
 .arabic-text-amiri-gold,
 .summary-arabic-quote-box,
 .summary-arabic-quote-box * {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-style: normal !important;
   text-decoration: none !important;
@@ -3769,7 +3769,7 @@ em [dir="rtl"],
 i [dir="rtl"],
 .summary-subheading-banner span[dir="rtl"],
 .summary-subheading-banner .arabic-text-amiri-gold {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-style: normal !important;
   font-weight: 700 !important;
@@ -3811,7 +3811,7 @@ i [dir="rtl"],
 .ch-ar-title,
 .summary-arabic-quote-box,
 .summary-arabic-quote-box * {
-  font-family: 'Amiri', 'Traditional Arabic', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-style: normal !important;
   text-decoration: none !important;
@@ -3826,7 +3826,7 @@ em .arabic-text-amiri-gold,
 i .arabic-text-amiri-gold,
 .summary-subheading-banner span[dir="rtl"],
 .summary-subheading-banner .arabic-text-amiri-gold {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-style: normal !important;
   font-weight: 700 !important;
@@ -3857,7 +3857,7 @@ i .arabic-text-amiri-gold,
 .quote-highlight-box .ar-quote {
   display: block !important;
   width: 100% !important;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   color: var(--gold-light, #fde047) !important;
   font-size: 1.35rem !important;
   line-height: 2.2 !important;
@@ -3888,7 +3888,7 @@ i .arabic-text-amiri-gold,
   text-align-last: right !important;
   -webkit-text-align-last: right !important;
   unicode-bidi: isolate !important;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.35rem !important;
   line-height: 2.2 !important;
   color: var(--gold-light, #fde047) !important;
@@ -5092,7 +5092,7 @@ i .arabic-text-amiri-gold,
 }
 
 .bilingual-label-ar {
-  font-family: 'Amiri', serif;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif;
   font-size: 1.0rem;
   color: var(--gold-light, #fde047);
   font-weight: 700;
@@ -5148,7 +5148,7 @@ i .arabic-text-amiri-gold,
 
 .bilingual-arabic-panel .ar-quote-block,
 .bilingual-arabic-panel .arabic-text {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.3rem !important;
   line-height: 2.2 !important;
   color: var(--gold-light, #fde047) !important;
@@ -5286,7 +5286,7 @@ i .arabic-text-amiri-gold,
 
 .bilingual-text-arabic {
   margin: 0;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.45rem !important;
   line-height: 2.3 !important;
   color: var(--gold-light, #fde047) !important;
@@ -5492,7 +5492,7 @@ i .arabic-text-amiri-gold,
 }
 
 .epigraf-title-ar {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.35rem;
   color: var(--gold-light, #fde047);
   direction: rtl;
@@ -5703,7 +5703,7 @@ i .arabic-text-amiri-gold,
   margin-bottom: 10px;
 }
 .rukun-ar-title {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 2.2rem;
   color: #fde047 !important;
   margin: 8px 0 10px 0;
@@ -5893,7 +5893,7 @@ i .arabic-text-amiri-gold,
   margin-bottom: 12px;
 }
 .pentalogi-ar-title {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 2.3rem;
   color: #fde047 !important;
   margin: 6px 0 10px 0;
@@ -5989,7 +5989,7 @@ i .arabic-text-amiri-gold,
   margin: 0;
 }
 .tetra-card-ar {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.15rem;
   color: #fde047;
   margin-left: auto;
@@ -6072,7 +6072,7 @@ i .arabic-text-amiri-gold,
   margin: 0;
 }
 .masar-ar {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.25rem;
   color: #fde047;
 }
@@ -6160,7 +6160,7 @@ i .arabic-text-amiri-gold,
 }
 .tanzir-hero-headings { flex-grow: 1; }
 .tanzir-hero-ar {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 2rem;
   color: #fde047 !important;
   margin: 0;
@@ -6231,7 +6231,7 @@ i .arabic-text-amiri-gold,
 }
 .peak-titles { flex-grow: 1; }
 .peak-ar {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.3rem;
   color: #fde047;
   margin: 0;
@@ -6343,7 +6343,7 @@ i .arabic-text-amiri-gold,
   text-align: right !important;
   text-align-last: right !important;
   -webkit-text-align-last: right !important;
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 1.35rem !important;
   line-height: 2.2 !important;
   color: var(--gold-light, #fde047) !important;
@@ -6408,7 +6408,7 @@ i .arabic-text-amiri-gold,
 }
 
 .tonggak-ar-title {
-  font-family: 'Amiri', serif !important;
+  font-family: 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', 'Almarai', serif !important;
   font-size: 2.3rem;
   color: #fde047 !important;
   margin: 6px 0 10px 0;
@@ -6610,4 +6610,176 @@ i .arabic-text-amiri-gold,
   line-height: 1.65;
   margin: 0;
   font-style: italic;
+}
+
+/* === ARABIC TTS & 120 MUTIARA PLAYLIST CONTROLS === */
+.hikmah-card.is-speaking {
+  border-color: var(--gold-primary, #d4af37) !important;
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+}
+.hikmah-card-btn.speaking,
+.hikmah-action-btn.speaking {
+  background: rgba(212, 175, 55, 0.22) !important;
+  border-color: var(--gold-primary, #d4af37) !important;
+  color: var(--gold-light, #fde047) !important;
+}
+.hikmah-voice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 0.75rem 1rem;
+  background: var(--bg-surface, rgba(15, 35, 25, 0.75));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.hikmah-voice-bar select {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: var(--bg-app, #061712);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.8rem;
+  max-width: 100%;
+  min-width: 0;
+}
+.hikmah-voice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hikmah-audio-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold-light, #fde047);
+}
+[data-theme="light"] .hikmah-voice-bar {
+  background: #f8fafc;
+  border-color: rgba(180, 83, 9, 0.25);
+}
+[data-theme="light"] .hikmah-voice-bar select {
+  background: #ffffff;
+  color: #0f172a;
+}
+[data-theme="light"] .hikmah-audio-status {
+  color: #b45309;
+}
+
+/* === MOBILE 0px OVERFLOW HARDENING & RESPONSIVE WRAP === */
+.app-content,
+.reader-container,
+.content-body,
+.hikmah-container,
+.hikmah-hero-card,
+.hikmah-toolbar,
+.hikmah-voice-bar,
+.hikmah-grid,
+.hikmah-card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.hikmah-filter-chips {
+  max-width: 100%;
+  min-width: 0;
+}
+.hikmah-card-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hikmah-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    height: auto !important;
+    min-height: 60px;
+    padding: 8px 10px !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .brand-wrapper {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .brand-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .brand-text h1 {
+    font-size: 0.98rem !important;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .header-actions {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .layer-switcher {
+    flex: 1 1 0%;
+    min-width: 0;
+    max-width: calc(100% - 42px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 3px !important;
+    gap: 3px;
+  }
+  .layer-switcher::-webkit-scrollbar {
+    display: none;
+  }
+  .layer-btn {
+    flex-shrink: 0;
+    padding: 5px 8px !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap;
+  }
+  .app-content {
+    width: 100%;
+    padding: 1rem 0.75rem !important;
+  }
+  .reader-container {
+    padding: 1rem 0.85rem !important;
+  }
+  .reading-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0.65rem 0.75rem !important;
+  }
+  .tools-group {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .hikmah-hero-card {
+    padding: 1rem !important;
+  }
+  .hikmah-actions-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hikmah-filter-chips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 6px;
+  }
+  .hikmah-chip-btn {
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+  }
+  .hikmah-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+  .hikmah-card {
+    padding: 1rem !important;
+  }
 }
