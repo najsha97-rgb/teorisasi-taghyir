@@ -1,9 +1,11 @@
-const CACHE_NAME = 'v395_tts_mutiara_120_fasal73';
+const CACHE_NAME = 'v396_backdrop_light_dark';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
-  './css/style.css?v=v395_tts_mutiara_120_fasal73',
+  './images/hero-bg.jpg',
+  './images/hero-bg-dark.jpg',
+  './css/style.css?v=v396_backdrop_light_dark',
   './js/app.js?v=v395_tts_mutiara_120_fasal73',
   './data/tanzir_data.js?v=v395_tts_mutiara_120_fasal73',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
