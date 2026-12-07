@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v396_backdrop_light_dark';
+const CACHE_NAME = 'v397_credit_nagieb';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
