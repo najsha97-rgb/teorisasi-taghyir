@@ -1,11 +1,11 @@
-const CACHE_NAME = 'v402_clean';
+const CACHE_NAME = 'v403_lightcontrast';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v402_clean',
+  './css/style.css?v=v403_lightcontrast',
   './js/app.js?v=v402_clean',
   './data/tanzir_data.js?v=v402_clean',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
