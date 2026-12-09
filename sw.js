@@ -1,13 +1,13 @@
-const CACHE_NAME = 'v401_bilingual';
+const CACHE_NAME = 'v402_clean';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v401_bilingual',
-  './js/app.js?v=v401_bilingual',
-  './data/tanzir_data.js?v=v401_bilingual',
+  './css/style.css?v=v402_clean',
+  './js/app.js?v=v402_clean',
+  './data/tanzir_data.js?v=v402_clean',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
   './icons/favicon.png',
   './icons/icon-192.png',
