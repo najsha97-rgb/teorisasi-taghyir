@@ -1,13 +1,13 @@
-const CACHE_NAME = 'v400_baqarah';
+const CACHE_NAME = 'v401_bilingual';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v399_nav_home',
-  './js/app.js?v=v399_nav_home',
-  './data/tanzir_data.js?v=v395_tts_mutiara_120_fasal73',
+  './css/style.css?v=v401_bilingual',
+  './js/app.js?v=v401_bilingual',
+  './data/tanzir_data.js?v=v401_bilingual',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
   './icons/favicon.png',
   './icons/icon-192.png',

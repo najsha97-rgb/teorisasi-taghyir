@@ -26,7 +26,7 @@
   <link rel="icon" type="image/jpeg" href="./images/cover_revitalized_vibrant_tanzir.jpg">
   <link rel="apple-touch-icon" href="./images/cover_revitalized_vibrant_tanzir.jpg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=v399_nav_home">
+  <link rel="stylesheet" href="./css/style.css?v=v401_bilingual">
 
   <!-- Google Fonts: Premium Manuscript Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -391,6 +391,12 @@ window.togglePeradabanModal = function(show) {
           </div>
 
           <div class="tools-group">
+            <div class="lang-mode-group" id="tanzirLangGroup" role="group" aria-label="Mod Paparan Bahasa">
+              <button type="button" class="tool-btn lang-mode-btn active" data-lang="bilingual" aria-pressed="true" onclick="setTanzirLangMode('bilingual')">Selari M/A</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="melayu" aria-pressed="false" onclick="setTanzirLangMode('melayu')">BM</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="arab" aria-pressed="false" onclick="setTanzirLangMode('arab')">BA</button>
+            </div>
+            <button type="button" class="tool-btn tasykil-btn active" id="tasykilToggleBtn" aria-pressed="true" onclick="toggleTanzirTasykil()" title="Hidupkan atau padamkan baris tasykil Arab">Tasykil: HIDUP</button>
             <button class="tool-btn" id="fontDecBtn" title="Kecilkan Fon">A-</button>
             <button class="tool-btn" id="fontResetBtn" title="Set Semula Saiz Fon">A</button>
             <button class="tool-btn" id="fontIncBtn" title="Besarkan Fon">A+</button>
@@ -714,9 +720,9 @@ window.togglePeradabanModal = function(show) {
 
   <!-- Data Scripts (Offline Direct Access) -->
   <script src="./data/tanzir_quotes.js?v=20261121_v377_mukadimah_rumi_quote_ltr"></script>
-  <script src="./data/tanzir_data.js?v=v395_tts_mutiara_120_fasal73"></script>
+  <script src="./data/tanzir_data.js?v=v401_bilingual"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=v399_nav_home"></script>
+  <script src="./js/app.js?v=v401_bilingual"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
