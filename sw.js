@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v405_quiz5jenis';
+const CACHE_NAME = 'v406_quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
