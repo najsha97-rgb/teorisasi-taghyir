@@ -1,13 +1,14 @@
-const CACHE_NAME = 'v404_richcontrast';
+const CACHE_NAME = 'v405_quiz5jenis';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v403_lightcontrast',
-  './js/app.js?v=v402_clean',
+  './css/style.css?v=v405_quiz5jenis',
+  './js/app.js?v=v405_quiz5jenis',
   './data/tanzir_data.js?v=v402_clean',
+  './data/tanzir_quiz.js?v=v405_quiz5jenis',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
   './icons/favicon.png',
   './icons/icon-192.png',
