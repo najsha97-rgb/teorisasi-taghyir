@@ -1,12 +1,12 @@
-const CACHE_NAME = 'v398_credit_persistent';
+const CACHE_NAME = 'v400_baqarah';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=20261121_v370_epilog_penghormatan',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v396_backdrop_light_dark',
-  './js/app.js?v=v395_tts_mutiara_120_fasal73',
+  './css/style.css?v=v399_nav_home',
+  './js/app.js?v=v399_nav_home',
   './data/tanzir_data.js?v=v395_tts_mutiara_120_fasal73',
   './data/tanzir_quotes.js?v=20261121_v370_epilog_penghormatan',
   './icons/favicon.png',
@@ -16,7 +16,8 @@ const ASSETS_TO_CACHE = [
   './images/kulit_belakang_tanzir.jpg',
   './images/divider_illustration_tanzir.jpg',
   './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_Tetralogi_Al-Rasyid.pdf',
-  './Sumbangan_Tanzir_Al_Taghyir_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf'
+  './Sumbangan_Tanzir_Al_Taghyir_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
+  './js/baqarah-player.js?v=1',
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,6 +38,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );

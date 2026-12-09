@@ -375,9 +375,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  function smartScrollToY(targetY) {
+    const clamped = Math.max(0, Math.round(targetY));
+    const dist = Math.abs(clamped - window.scrollY);
+    window.scrollTo({ top: clamped, behavior: dist > 2200 ? 'instant' : 'smooth' });
+  }
+
+  function scrollToReaderContainer() {
+    requestAnimationFrame(() => {
+      const header = document.querySelector('.app-header');
+      const headerH = header ? header.getBoundingClientRect().height : 68;
+      const anchor = readerContainer || document.getElementById('subtopicMainTitle');
+      if (anchor) {
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        smartScrollToY(anchorTop - headerH - 12);
+      } else {
+        smartScrollToY(0);
+      }
+    });
+  }
+
+  function goHomeToFrontpage() {
+    if (typeof stopArabicSpeech === 'function') stopArabicSpeech();
+    if (state.mobileNavOpen) {
+      toggleMobileNav(false);
+    }
+    navigateTo(0, 0, 'layer1', { scrollToTop: true, showHero: true });
+  }
+
   // 5. Navigate to Chapter and Subtopic
-  window.navigateTo = function (chIdx, sIdx, targetLayer = null) { return navigateTo(chIdx, sIdx, targetLayer); };
-  function navigateTo(chIdx, sIdx, targetLayer = null) {
+  window.navigateTo = function (chIdx, sIdx = 0, targetLayer = null, navOpts = {}) { return navigateTo(chIdx, sIdx, targetLayer, navOpts); };
+  function navigateTo(chIdx, sIdx = 0, targetLayer = null, navOpts = {}) {
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
 
@@ -387,6 +415,9 @@ document.addEventListener('DOMContentLoaded', () => {
       layerBtnLengkap.classList.toggle('active', targetLayer === 'layer1');
       layerBtnRingkasan.classList.toggle('active', targetLayer === 'layer2');
       if (layerBtnHikmah) layerBtnHikmah.classList.remove('active');
+      layerBtnLengkap.setAttribute('aria-selected', targetLayer === 'layer1');
+      layerBtnRingkasan.setAttribute('aria-selected', targetLayer === 'layer2');
+      if (layerBtnHikmah) layerBtnHikmah.setAttribute('aria-selected', 'false');
     }
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
@@ -419,7 +450,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderContent();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navOpts && navOpts.showHero && heroCard) {
+      heroCard.style.display = 'block';
+    }
+    if (navOpts && navOpts.scrollToTop) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else if (!navOpts || !navOpts.skipScroll) {
+      scrollToReaderContainer();
+    }
   }
 
   // 6. Render Reader Content
@@ -448,8 +486,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Hide hero after navigation to keep reader area focused and clean
-    if (heroCard) heroCard.style.display = 'none';
+    // Show hero on frontpage / opening chapter; hide on subsequent subtopics
+    if (heroCard) heroCard.style.display = (state.currentChapter === 0 && state.currentSubtopic === 0) ? 'block' : 'none';
     if (readerContainer) readerContainer.style.display = 'block';
 
     // Banner metadata
@@ -1367,7 +1405,7 @@ document.addEventListener('DOMContentLoaded', () => {
           state.summaryScope = 'subtopic';
           localStorage.setItem('tanzir_summary_scope', 'subtopic');
           renderContent();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReaderContainer();
         });
       }
       if (btnScopeCh) {
@@ -1376,7 +1414,7 @@ document.addEventListener('DOMContentLoaded', () => {
           state.summaryScope = 'chapter';
           localStorage.setItem('tanzir_summary_scope', 'chapter');
           renderContent();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReaderContainer();
         });
       }
 
@@ -1390,7 +1428,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (layerBtnLengkap) layerBtnLengkap.classList.add('active');
           if (layerBtnRingkasan) layerBtnRingkasan.classList.remove('active');
           renderContent();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          scrollToReaderContainer();
         });
       }
       const btnPrevSub = summaryBox.querySelector('#btnPrevSubSummary');
@@ -2975,10 +3013,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const footerHomeBtn = document.getElementById('footerHomeBtn');
+  if (footerHomeBtn) {
+    footerHomeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      goHomeToFrontpage();
+    });
+  }
+  const brandHomeBtn = document.getElementById('brandHomeBtn');
+  if (brandHomeBtn) {
+    brandHomeBtn.style.cursor = 'pointer';
+    brandHomeBtn.addEventListener('click', (e) => {
+      if (mobileMenuBtn && (e.target === mobileMenuBtn || mobileMenuBtn.contains(e.target))) return;
+      goHomeToFrontpage();
+    });
+  }
+
   // Initial Boot - Sentiasa buka Versi Penuh (Layer 1) & Bab Pembuka
   renderSidebar();
   setLayer('layer1');
-  navigateTo(0, 0);
+  navigateTo(0, 0, null, { skipScroll: true });
 
 
 
