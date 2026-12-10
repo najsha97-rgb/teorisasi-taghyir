@@ -26,7 +26,7 @@
   <link rel="icon" type="image/jpeg" href="./images/cover_revitalized_vibrant_tanzir.jpg">
   <link rel="apple-touch-icon" href="./images/cover_revitalized_vibrant_tanzir.jpg">
   <link rel="manifest" href="./manifest.json">
-  <link rel="stylesheet" href="./css/style.css?v=v405_quiz5jenis">
+  <link rel="stylesheet" href="./css/style.css?v=v407_translit">
 
   <!-- Google Fonts: Premium Manuscript Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -283,6 +283,9 @@ window.togglePeradabanModal = function(show) {
         </button>
         <button class="layer-btn" id="btnHeaderPeradaban" role="tab" aria-selected="false" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
           🌍 <span>Ummah &amp; PBI</span>
+        </button>
+        <button class="layer-btn" id="openTranslitBtn" role="button" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
+          <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
         </button>
       </div>
 
@@ -723,6 +726,21 @@ window.togglePeradabanModal = function(show) {
     </div>
   </div>
 
+  <!-- Modal Kaedah Transliterasi -->
+  <div class="search-results-overlay" id="translitModal" style="display:none;align-items:center;justify-content:center;" role="dialog" aria-modal="true" aria-labelledby="translitModalTitle">
+    <div class="translit-modal-card">
+      <div class="translit-modal-head">
+        <div class="translit-modal-title" id="translitModalTitle">Kaedah Transliterasi Arab–Rumi Aplikasi</div>
+        <button type="button" class="fq-btn" id="closeTranslitModal" onclick="closeTranslitModal()" aria-label="Tutup Kaedah Transliterasi">✕</button>
+      </div>
+      <div class="translit-modal-body" id="translitModalBody"></div>
+      <div class="translit-modal-foot">
+        <span class="translit-foot-note">Piawaian Akademik · JAKIM / DBP — <em>Tanẓīr al-Taghyīr</em></span>
+        <button type="button" class="fq-btn primary" id="footerCloseTranslitModal" onclick="closeTranslitModal()">✕ Tutup</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast-notice" id="toastNotice">
     <span id="toastIcon">ℹ️</span>
@@ -734,7 +752,7 @@ window.togglePeradabanModal = function(show) {
   <script src="./data/tanzir_data.js?v=v402_clean"></script>
   <script src="./data/tanzir_quiz.js?v=v405_quiz5jenis"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=v405_quiz5jenis"></script>
+  <script src="./js/app.js?v=v407_translit"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>
