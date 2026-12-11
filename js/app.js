@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btnModalLengkap.addEventListener('click', () => {
       closeChapterModal();
       navigateTo(modalActiveChapterIdx, 0, 'layer1');
-      if (window.innerWidth <= 900) toggleMobileNav(false);
+      if (window.innerWidth <= 1024) toggleMobileNav(false);
     });
   }
 
@@ -144,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
       state.summaryScope = 'chapter';
       localStorage.setItem('tanzir_summary_scope', 'chapter');
       navigateTo(modalActiveChapterIdx, 0, 'layer2');
-      if (window.innerWidth <= 900) toggleMobileNav(false);
+      if (window.innerWidth <= 1024) toggleMobileNav(false);
     });
   }
 
@@ -290,7 +290,7 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('tanzir_summary_scope', 'chapter');
           }
           navigateTo(chIdx, 0, targetMode);
-          if (window.innerWidth <= 900) {
+          if (window.innerWidth <= 1024) {
             toggleMobileNav(false);
           }
         });
@@ -324,7 +324,7 @@ document.addEventListener('DOMContentLoaded', () => {
           state.summaryScope = 'subtopic';
           localStorage.setItem('tanzir_summary_scope', 'subtopic');
           navigateTo(chIdx, sIdx);
-          if (window.innerWidth <= 900) {
+          if (window.innerWidth <= 1024) {
             toggleMobileNav(false);
           }
         });
@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', () => {
       headerBtn.addEventListener('click', (e) => {
         if (ch.number.includes('EPILOG') || ch.number.includes('EPIGRAF')) {
           navigateTo(chIdx, 0);
-          if (window.innerWidth <= 900) toggleMobileNav(false);
+          if (window.innerWidth <= 1024) toggleMobileNav(false);
           return;
         }
         // Jika klik chevron sahaja: toggle open/close accordion

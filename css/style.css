@@ -1115,7 +1115,7 @@ body {
 }
 
 /* ================= RESPONSIVE ================= */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .app-sidebar {
     position: fixed;
     left: 0;
@@ -5484,7 +5484,7 @@ i .arabic-text-amiri-gold,
   margin-bottom: 2rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .epigraf-hero-layout {
     grid-template-columns: 1fr;
     padding: 1.5rem 1.25rem;
