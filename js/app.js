@@ -52,7 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const state = {
     currentChapter: 0,
     currentSubtopic: 0,
-    layer: 'layer1', // 'layer1' = Lengkap, 'layer2' = Ringkasan, 'layer3' = Mutiara Hikmah
+    layer: 'layer1', // 'layer1' = Lengkap, 'layer2' = Ringkasan, 'layer3' = Mutiara Hikmah, 'layer4' = Kuiz, 'layer5' = Modul, 'layer6' = Glosari, 'layer7' = Arkib
+    langMode: localStorage.getItem('tanzir_lang_mode') || 'bilingual', // 'bilingual' | 'melayu' | 'arab'
+    showTasykil: localStorage.getItem('tanzir_tasykil') !== 'off',
     summaryScope: localStorage.getItem('tanzir_summary_scope') || 'subtopic', // 'subtopic' (ringkasan subtajuk sahaja) atau 'chapter' (ringkasan keseluruhan bab)
     theme: localStorage.getItem('tanzir_theme') || 'dark',
     fontSize: parseFloat(localStorage.getItem('tanzir_fontsize') || '1.05'),
@@ -65,10 +67,48 @@ document.addEventListener('DOMContentLoaded', () => {
     arVoice: localStorage.getItem('tanzir_ar_voice') || '',
     ttsRate: parseFloat(localStorage.getItem('tanzir_tts_rate') || '0.95') || 0.95,
     ttsSessionId: 0,
-    speakingScope: null // { type: 'featured' | 'subtopic' | 'card', id }
+    speakingScope: null // { type: 'featured' | 'subtopic' | 'card' | 'para', id }
   };
   let currentArabicUtterance = null;
   const hikmahPlaylist = { active: false, list: [], index: 0, timer: null };
+  const arSubtopicPlaylist = { active: false, list: [], index: 0, timer: null };
+
+  const TASHKIL_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g;
+  function fmtTanzirAr(raw) {
+    const s = (raw || '').trim();
+    if (!s) return '';
+    return state.showTasykil ? s : s.replace(TASHKIL_RE, '');
+  }
+
+  function applyTanzirLangUi() {
+    document.body.classList.toggle('lang-bilingual', state.langMode === 'bilingual');
+    document.body.classList.toggle('lang-melayu', state.langMode === 'melayu');
+    document.body.classList.toggle('lang-arab', state.langMode === 'arab');
+    document.querySelectorAll('.lang-mode-btn[data-lang]').forEach(btn => {
+      const isAct = btn.getAttribute('data-lang') === state.langMode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+    });
+    const tBtn = document.getElementById('btnToggleTasykil');
+    if (tBtn) {
+      tBtn.classList.toggle('active', state.showTasykil);
+      tBtn.setAttribute('aria-pressed', state.showTasykil ? 'true' : 'false');
+      tBtn.textContent = state.showTasykil ? 'Tasykil: HIDUP' : 'Tasykil: PADAM';
+    }
+  }
+
+  (function syncHeaderHeightVar() {
+    const hdr = document.querySelector('.app-header');
+    if (!hdr) return;
+    const upd = () => {
+      document.documentElement.style.setProperty('--header-h', `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
+    };
+    upd();
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(upd).observe(hdr);
+    }
+    window.addEventListener('resize', upd);
+  })();
 
   // DOM Elements
   const chapterNavList = document.getElementById('chapterNavList');
@@ -178,6 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const layerBtnRingkasan = document.getElementById('btnLayerRingkasan');
   const layerBtnHikmah = document.getElementById('btnLayerHikmah');
   const layerBtnKuiz = document.getElementById('btnLayerKuiz');
+  const layerBtnModul = document.getElementById('btnLayerModul');
+  const layerBtnGlosari = document.getElementById('btnLayerGlosari');
+  const layerBtnArkib = document.getElementById('btnLayerArkib');
   const sidebarHikmahBtn = document.getElementById('sidebarHikmahBtn');
   const sidebarPeradabanBtn = document.getElementById('sidebarPeradabanBtn');
   const btnHeaderPeradaban = document.getElementById('btnHeaderPeradaban');
@@ -417,25 +460,37 @@ document.addEventListener('DOMContentLoaded', () => {
       layerBtnRingkasan.classList.toggle('active', targetLayer === 'layer2');
       if (layerBtnHikmah) layerBtnHikmah.classList.remove('active');
       if (layerBtnKuiz) layerBtnKuiz.classList.remove('active');
+      if (layerBtnModul) layerBtnModul.classList.remove('active');
+      if (layerBtnGlosari) layerBtnGlosari.classList.remove('active');
+      if (layerBtnArkib) layerBtnArkib.classList.remove('active');
       layerBtnLengkap.setAttribute('aria-selected', targetLayer === 'layer1');
       layerBtnRingkasan.setAttribute('aria-selected', targetLayer === 'layer2');
       if (layerBtnHikmah) layerBtnHikmah.setAttribute('aria-selected', 'false');
       if (layerBtnKuiz) layerBtnKuiz.setAttribute('aria-selected', 'false');
+      if (layerBtnModul) layerBtnModul.setAttribute('aria-selected', 'false');
+      if (layerBtnGlosari) layerBtnGlosari.setAttribute('aria-selected', 'false');
+      if (layerBtnArkib) layerBtnArkib.setAttribute('aria-selected', 'false');
     }
     state.currentChapter = chIdx;
     state.currentSubtopic = sIdx;
 
-    if (state.layer === 'layer3' || state.layer === 'layer4') {
+    if (['layer3', 'layer4', 'layer5', 'layer6', 'layer7'].includes(state.layer)) {
       state.layer = 'layer1';
       localStorage.setItem('tanzir_layer', 'layer1');
       layerBtnLengkap.classList.add('active');
       layerBtnRingkasan.classList.remove('active');
       if (layerBtnHikmah) layerBtnHikmah.classList.remove('active');
       if (layerBtnKuiz) layerBtnKuiz.classList.remove('active');
+      if (layerBtnModul) layerBtnModul.classList.remove('active');
+      if (layerBtnGlosari) layerBtnGlosari.classList.remove('active');
+      if (layerBtnArkib) layerBtnArkib.classList.remove('active');
       layerBtnLengkap.setAttribute('aria-selected', 'true');
       layerBtnRingkasan.setAttribute('aria-selected', 'false');
       if (layerBtnHikmah) layerBtnHikmah.setAttribute('aria-selected', 'false');
       if (layerBtnKuiz) layerBtnKuiz.setAttribute('aria-selected', 'false');
+      if (layerBtnModul) layerBtnModul.setAttribute('aria-selected', 'false');
+      if (layerBtnGlosari) layerBtnGlosari.setAttribute('aria-selected', 'false');
+      if (layerBtnArkib) layerBtnArkib.setAttribute('aria-selected', 'false');
     }
 
       // Update active classes in sidebar
@@ -514,6 +569,38 @@ document.addEventListener('DOMContentLoaded', () => {
         contentBody.innerHTML = '';
         if (rEnd) rEnd.innerHTML = '';
         renderQuizDashboard(contentBody);
+        updateBottomNav();
+        return;
+      }
+
+      if (state.layer === 'layer5' || state.layer === 'layer6' || state.layer === 'layer7') {
+        if (heroCard) heroCard.style.display = 'none';
+        if (readerContainer) readerContainer.style.display = 'block';
+        const arEl = document.getElementById('chArabicTitle');
+        if (state.layer === 'layer5') {
+          document.getElementById('chBadgePill').textContent = '🗺️ MODUL & PETA';
+          if (arEl) { arEl.textContent = 'خَرَائِطُ وَحِدَاتِ الكِتَابِ'; arEl.style.display = 'inline-block'; }
+          document.getElementById('subtopicMainTitle').textContent = 'Peta Konsep, Infografik & 11 Modul Tanẓīr al-Taghyīr';
+          document.getElementById('activeModeBadge').textContent = 'Visualisasi Konsep, Peta Dakwah Sivil & Modul Teras';
+        } else if (state.layer === 'layer6') {
+          document.getElementById('chBadgePill').textContent = '📚 GLOSARI ISTILAH';
+          if (arEl) { arEl.textContent = 'مُعْجَمُ الْمُصْطَلَحَاتِ التَّغْيِيرِيَّةِ'; arEl.style.display = 'inline-block'; }
+          document.getElementById('subtopicMainTitle').textContent = 'Glosari Istilah Fiqh Perubahan & Siyasah Syar‘iyyah';
+          document.getElementById('activeModeBadge').textContent = 'Kamus Istilah Dwibahasa Arab–Rumi + Bacaan Suara';
+        } else {
+          document.getElementById('chBadgePill').textContent = '🗂️ NOTA & ARKIB';
+          if (arEl) { arEl.textContent = 'الهَوَامِشُ وَالأَعْلَامُ وَالمَرَاجِعُ'; arEl.style.display = 'inline-block'; }
+          document.getElementById('subtopicMainTitle').textContent = 'Nota Kaki Takhrij, Tokoh Ulama & Bibliografi Rujukan';
+          document.getElementById('activeModeBadge').textContent = 'Indeks 66 Nota Kaki, Profil Tokoh & Senarai Karya Rujukan';
+        }
+        updateBookmarkBtnStatus();
+        applyTanzirLangUi();
+        const contentBody = document.getElementById('contentBody');
+        contentBody.innerHTML = '';
+        if (rEnd) rEnd.innerHTML = '';
+        if (state.layer === 'layer5') renderModulView(contentBody);
+        else if (state.layer === 'layer6') renderGlosariView(contentBody);
+        else renderArkibView(contentBody);
         updateBottomNav();
         return;
       }
@@ -604,7 +691,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           const rawParas = (sub.paragraphs && sub.paragraphs.length > 0) ? sub.paragraphs : (sub.content ? sub.content.split(/\n\s*\n/) : []);
           const subParas = rawParas.map(s => (typeof s === 'string' ? s.trim() : '')).filter(s => s && !/^[\*\-]{3,}$/.test(s));
-          modeBadge.textContent = `Versi Lengkap (${subParas.length} Perenggan${subFnCount > 0 ? ` & ${subFnCount} Nota Kaki` : ''})`;
+          const hasArCount = Array.isArray(sub.arabic_paragraphs) && sub.arabic_paragraphs.length > 0;
+          modeBadge.textContent = `Versi Lengkap (${subParas.length} Perenggan${hasArCount ? ` · ${sub.arabic_paragraphs.length} Blok Arab` : ''}${subFnCount > 0 ? ` & ${subFnCount} Nota Kaki` : ''})`;
         }
       } else {
         if (state.summaryScope === 'chapter') {
@@ -614,8 +702,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Update bookmark status
+      // Update bookmark status & bilingual UI
       updateBookmarkBtnStatus();
+      applyTanzirLangUi();
 
       // Render Body according to layer
       const contentBody = document.getElementById('contentBody');
@@ -1011,14 +1100,178 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
         } else {
-          // --- BAB-BAB LAIN (MUKADIMAH, BAB 1–6, KHATIMAH, EPILOG) ---
-          if (sub.paragraphs && sub.paragraphs.length > 0) {
-            renderParasInto(sub.paragraphs, contentBody);
-          } else if (sub.content) {
-            const splitParas = sub.content.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
-            renderParasInto(splitParas, contentBody);
-          } else {
-            contentBody.innerHTML = '<p class="text-muted">Tiada teks lanjutan bagi bahagian ini.</p>';
+          // --- BAB-BAB LAIN (MUKADIMAH, BAB 1–6, KHATIMAH, EPILOG, SUMBANGAN) ---
+          const hasArabic = Array.isArray(sub.arabic_paragraphs) && sub.arabic_paragraphs.length > 0;
+          const isMalayOnly = sub.ar_status === 'malay_only' || Boolean(sub.arabic_missing_note);
+          const showArCol = (state.langMode === 'bilingual' && (hasArabic || isMalayOnly)) || state.langMode === 'arab';
+          const showMsCol = state.langMode === 'melayu' || state.langMode === 'bilingual';
+
+          if (state.langMode === 'bilingual' && !hasArabic && !isMalayOnly) {
+            const phaseNote = document.createElement('div');
+            phaseNote.className = 'bi-ar-phase-banner';
+            phaseNote.innerHTML = '<span>🕌</span><span>Teks Arab selari bagi bab ini dijadualkan dalam <strong>Fasa Transkripsi Teks Asal Arab (Fasa C)</strong>. Paparan Bahasa Melayu penuh dipaparkan di bawah.</span>';
+            contentBody.appendChild(phaseNote);
+          }
+
+          const biGrid = document.createElement('div');
+          biGrid.className = 'tanzir-bi-grid' + (state.langMode === 'bilingual' && (hasArabic || isMalayOnly) ? ' two-cols' : '');
+
+          if (showMsCol) {
+            const msCol = document.createElement('div');
+            msCol.className = 'tanzir-col-ms';
+            if (sub.paragraphs && sub.paragraphs.length > 0) {
+              renderParasInto(sub.paragraphs, msCol);
+            } else if (sub.content) {
+              const splitParas = sub.content.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+              renderParasInto(splitParas, msCol);
+            } else {
+              msCol.innerHTML = '<p class="text-muted">Tiada teks lanjutan bagi bahagian ini.</p>';
+            }
+            biGrid.appendChild(msCol);
+          }
+
+          if (showArCol) {
+            const arCol = document.createElement('div');
+            arCol.className = 'tanzir-col-ar';
+            arCol.setAttribute('dir', 'rtl');
+            arCol.setAttribute('lang', 'ar');
+
+            if (hasArabic) {
+              const hdr = document.createElement('div');
+              hdr.className = 'tanzir-ar-panel-hdr';
+              const arTitleLabel = sub.title_ar ? fmtTanzirAr(sub.title_ar) : fmtTanzirAr('النَّصُّ العَرَبِيُّ الأَصْلِيُّ');
+              const rateOpts = [0.85, 0.95, 1.1].map(r =>
+                `<option value="${r}" ${state.ttsRate === r ? 'selected' : ''}>${r === 0.85 ? 'Perlahan' : r === 0.95 ? 'Biasa' : 'Pantas'} (${r}x)</option>`
+              ).join('');
+              hdr.innerHTML = `
+                <div class="tanzir-ar-hdr-titles">
+                  <span class="tanzir-ar-hdr-badge">${fmtTanzirAr('النَّصُّ العَرَبِيُّ الأَصْلِيُّ')}</span>
+                  <div class="tanzir-ar-hdr-sub">${arTitleLabel}</div>
+                </div>
+                <div class="tanzir-ar-voice-controls" dir="ltr">
+                  <button type="button" class="hikmah-card-btn btn-listen-ar-subtopic" id="btnPlayAllArSubtopic" title="Dengar semua perenggan Arab bahagian ini secara berterusan">▶ Dengar Semua</button>
+                  <select id="selReaderArRate" class="tanzir-ar-rate-select" aria-label="Kelajuan bacaan suara Arab">${rateOpts}</select>
+                </div>
+              `;
+              arCol.appendChild(hdr);
+
+              sub.arabic_paragraphs.forEach((arItem, aIdx) => {
+                const arType = (typeof arItem === 'object' && arItem !== null) ? (arItem.type || 'text') : 'text';
+                const rawAr = (typeof arItem === 'object' && arItem !== null) ? (arItem.text || '') : String(arItem || '');
+                const displayAr = fmtTanzirAr(rawAr);
+                if (!displayAr) return;
+
+                const row = document.createElement('div');
+                row.className = `tanzir-ar-para-row ar-type-${arType}`;
+                row.setAttribute('data-ar-idx', String(aIdx));
+                row.setAttribute('data-ar-tts', rawAr);
+
+                const bar = document.createElement('div');
+                bar.className = 'tanzir-ar-para-bar';
+                bar.setAttribute('dir', 'ltr');
+                bar.innerHTML = `
+                  <button type="button" class="btn-listen-ar-para" data-ar-idx="${aIdx}" aria-label="Dengar bacaan Arab perenggan ${aIdx + 1}" title="Dengar bacaan suara Arab Fusha perenggan ini">
+                    <span>🔊</span><span>Dengar</span>
+                  </button>
+                `;
+                row.appendChild(bar);
+
+                if (arType === 'heading2') {
+                  const h4 = document.createElement('h4');
+                  h4.className = 'tanzir-ar-subheading';
+                  h4.setAttribute('dir', 'rtl');
+                  h4.textContent = displayAr;
+                  row.appendChild(h4);
+                } else if (arType === 'quran') {
+                  const qEl = document.createElement('div');
+                  qEl.className = 'tanzir-ar-quran-box';
+                  qEl.setAttribute('dir', 'rtl');
+                  qEl.textContent = displayAr;
+                  row.appendChild(qEl);
+                } else if (arType === 'poetry') {
+                  const poEl = document.createElement('div');
+                  poEl.className = 'tanzir-ar-poetry-box';
+                  poEl.setAttribute('dir', 'rtl');
+                  poEl.innerHTML = displayAr.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+                  row.appendChild(poEl);
+                } else if (arType === 'quote') {
+                  const bqEl = document.createElement('blockquote');
+                  bqEl.className = 'tanzir-ar-quote-box';
+                  bqEl.setAttribute('dir', 'rtl');
+                  bqEl.innerHTML = displayAr.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+                  row.appendChild(bqEl);
+                } else {
+                  const pEl = document.createElement('p');
+                  pEl.className = 'tanzir-ar-para';
+                  pEl.setAttribute('dir', 'rtl');
+                  pEl.textContent = displayAr;
+                  row.appendChild(pEl);
+                }
+                arCol.appendChild(row);
+              });
+
+              if (Array.isArray(sub.arabic_footnotes) && sub.arabic_footnotes.length > 0) {
+                const arFnWrap = document.createElement('div');
+                arFnWrap.className = 'tanzir-ar-footnotes';
+                arFnWrap.setAttribute('dir', 'rtl');
+                arFnWrap.innerHTML = `
+                  <div class="tanzir-ar-fn-title">${fmtTanzirAr('الْهَوَامِشُ وَالْمَصَادِرُ')}</div>
+                  <ol class="tanzir-ar-fn-list">
+                    ${sub.arabic_footnotes.map(afn => `<li>${fmtTanzirAr((typeof afn === 'object' ? afn.text : afn) || '')}</li>`).join('')}
+                  </ol>
+                `;
+                arCol.appendChild(arFnWrap);
+              }
+            } else {
+              const noteText = sub.arabic_missing_note
+                || 'Bahagian ini ialah ulasan eksklusif berbahasa Melayu (tiada matan asal bahasa Arab dalam naskhah asal <em>Tanẓīr al-Taghyīr</em>). Sila pilih mod <strong>Selari M/A</strong> atau <strong>BM</strong>.';
+              arCol.innerHTML = `<div class="bi-ar-missing-note" dir="ltr">${noteText}</div>`;
+            }
+            biGrid.appendChild(arCol);
+          }
+
+          contentBody.appendChild(biGrid);
+
+          if (showArCol && hasArabic) {
+            const rateSel = contentBody.querySelector('#selReaderArRate');
+            if (rateSel) {
+              rateSel.addEventListener('change', (e) => {
+                state.ttsRate = Number(e.target.value) || 0.95;
+                localStorage.setItem('tanzir_tts_rate', String(state.ttsRate));
+              });
+            }
+            const playAllArBtn = contentBody.querySelector('#btnPlayAllArSubtopic');
+            if (playAllArBtn) {
+              playAllArBtn.addEventListener('click', () => {
+                if (arSubtopicPlaylist.active || (state.speakingScope && state.speakingScope.type === 'para')) {
+                  stopArabicSpeech();
+                  return;
+                }
+                const list = getPlayableArParas();
+                if (!list.length) {
+                  showToast('Tiada teks Arab untuk dibacakan.');
+                  return;
+                }
+                arSubtopicPlaylist.list = list;
+                arSubtopicPlaylist.active = true;
+                playArSubtopicPlaylistAt(0);
+              });
+            }
+            contentBody.querySelectorAll('.btn-listen-ar-para').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const idxStr = btn.getAttribute('data-ar-idx');
+                const row = btn.closest('.tanzir-ar-para-row');
+                const rawAr = row ? row.getAttribute('data-ar-tts') : '';
+                if (!rawAr) return;
+                if (state.speakingScope && state.speakingScope.type === 'para' && String(state.speakingScope.id) === String(idxStr) && !arSubtopicPlaylist.active) {
+                  stopArabicSpeech();
+                  return;
+                }
+                hikmahPlaylist.active = false;
+                arSubtopicPlaylist.active = false;
+                speakArabicText(rawAr, { type: 'para', id: String(idxStr) });
+              });
+            });
           }
         }
 
@@ -1923,24 +2176,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // 8. Layer Switching (Lengkap vs Ringkasan vs Mutiara Hikmah)
+      // 8. Layer Switching (Lengkap vs Ringkasan vs Mutiara Hikmah vs Kuiz vs Modul vs Glosari vs Arkib)
       function setLayer(layerName) {
         if (layerName !== state.layer) stopArabicSpeech();
         state.layer = layerName;
         localStorage.setItem('tanzir_layer', layerName);
 
-        layerBtnLengkap.classList.toggle('active', layerName === 'layer1');
-        layerBtnRingkasan.classList.toggle('active', layerName === 'layer2');
-        if (layerBtnHikmah) {
-          layerBtnHikmah.classList.toggle('active', layerName === 'layer3');
-          layerBtnHikmah.setAttribute('aria-selected', layerName === 'layer3');
-        }
-        if (layerBtnKuiz) {
-          layerBtnKuiz.classList.toggle('active', layerName === 'layer4');
-          layerBtnKuiz.setAttribute('aria-selected', layerName === 'layer4');
-        }
-        layerBtnLengkap.setAttribute('aria-selected', layerName === 'layer1');
-        layerBtnRingkasan.setAttribute('aria-selected', layerName === 'layer2');
+        const tabMap = [
+          [layerBtnLengkap, 'layer1'],
+          [layerBtnRingkasan, 'layer2'],
+          [layerBtnHikmah, 'layer3'],
+          [layerBtnKuiz, 'layer4'],
+          [layerBtnModul, 'layer5'],
+          [layerBtnGlosari, 'layer6'],
+          [layerBtnArkib, 'layer7'],
+        ];
+        tabMap.forEach(([el, key]) => {
+          if (!el) return;
+          el.classList.toggle('active', layerName === key);
+          el.setAttribute('aria-selected', layerName === key);
+        });
 
         // Sync banner chapter mode tabs
         if (btnChModeLengkap && btnChModeRingkasan) {
@@ -1962,17 +2217,44 @@ document.addEventListener('DOMContentLoaded', () => {
         if (layerName === 'layer2') toastText = 'Mod Paparan: Ringkasan Eksklusif';
         if (layerName === 'layer3') toastText = 'Mod Mutiara Hikmah Dakwah dibuka 💎';
         if (layerName === 'layer4') toastText = 'Mod Kuiz 5 Jenis dibuka 📝';
+        if (layerName === 'layer5') toastText = 'Modul & Peta Konsep dibuka 🗺️';
+        if (layerName === 'layer6') toastText = 'Glosari Istilah dibuka 📚';
+        if (layerName === 'layer7') toastText = 'Nota Kaki & Arkib Tokoh dibuka 🗂️';
         showToast(toastText);
       }
 
       layerBtnLengkap.addEventListener('click', () => setLayer('layer1'));
       layerBtnRingkasan.addEventListener('click', () => setLayer('layer2'));
-      if (layerBtnHikmah) {
-        layerBtnHikmah.addEventListener('click', () => setLayer('layer3'));
+      if (layerBtnHikmah) layerBtnHikmah.addEventListener('click', () => setLayer('layer3'));
+      if (layerBtnKuiz) layerBtnKuiz.addEventListener('click', () => setLayer('layer4'));
+      if (layerBtnModul) layerBtnModul.addEventListener('click', () => setLayer('layer5'));
+      if (layerBtnGlosari) layerBtnGlosari.addEventListener('click', () => setLayer('layer6'));
+      if (layerBtnArkib) layerBtnArkib.addEventListener('click', () => setLayer('layer7'));
+
+      document.querySelectorAll('.lang-mode-btn[data-lang]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-lang');
+          if (!mode || !['bilingual', 'melayu', 'arab'].includes(mode)) return;
+          state.langMode = mode;
+          localStorage.setItem('tanzir_lang_mode', mode);
+          applyTanzirLangUi();
+          renderContent();
+          const label = mode === 'bilingual' ? 'Selari Melayu–Arab' : mode === 'melayu' ? 'Bahasa Melayu Sahaja' : 'Bahasa Arab Sahaja';
+          showToast(`Mod Bahasa: ${label}`);
+        });
+      });
+
+      const btnToggleTasykil = document.getElementById('btnToggleTasykil');
+      if (btnToggleTasykil) {
+        btnToggleTasykil.addEventListener('click', () => {
+          state.showTasykil = !state.showTasykil;
+          localStorage.setItem('tanzir_tasykil', state.showTasykil ? 'on' : 'off');
+          applyTanzirLangUi();
+          renderContent();
+          showToast(state.showTasykil ? 'Baris Tasykil Arab: HIDUP' : 'Baris Tasykil Arab: PADAM');
+        });
       }
-      if (layerBtnKuiz) {
-        layerBtnKuiz.addEventListener('click', () => setLayer('layer4'));
-      }
+      applyTanzirLangUi();
       if (sidebarHikmahBtn) {
         sidebarHikmahBtn.addEventListener('click', () => {
           setLayer('layer3');
@@ -2114,6 +2396,10 @@ document.addEventListener('DOMContentLoaded', () => {
       function normalizeSearchText(str) {
         return (str || '')
           .toLowerCase()
+          .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+          .replace(/[\u0622\u0623\u0625\u0671]/g, '\u0627')
+          .replace(/\u0649/g, '\u064A')
+          .replace(/\u0629/g, '\u0647')
           .replace(/[\u2018\u2019\u02bb\u02bc`]/g, "'");
       }
 
@@ -2146,6 +2432,27 @@ document.addEventListener('DOMContentLoaded', () => {
                     layerLabel: 'Versi Penuh',
                     title: `${ch.number}: ${sub.title}`,
                     snippet: highlightText(snippet, query),
+                    chTitle: ch.title
+                  });
+                  foundInParas = true;
+                  break;
+                }
+              }
+            }
+
+            // Semak perenggan teks Arab selari (BA) jika ada
+            if (!foundInParas && Array.isArray(sub.arabic_paragraphs)) {
+              for (let ap of sub.arabic_paragraphs) {
+                const rawAp = typeof ap === 'object' && ap !== null ? (ap.text || '') : String(ap || '');
+                if (normalizeSearchText(rawAp).includes(normQuery)) {
+                  const cleanSnip = rawAp.length > 140 ? rawAp.slice(0, 140) + '...' : rawAp;
+                  results.push({
+                    chIdx,
+                    sIdx,
+                    targetLayer: 'layer1',
+                    layerLabel: 'Teks Arab',
+                    title: `${ch.number}: ${sub.title}`,
+                    snippet: `<span dir="rtl" lang="ar">${cleanSnip}</span>`,
                     chTitle: ch.title
                   });
                   foundInParas = true;
@@ -2427,11 +2734,73 @@ document.addEventListener('DOMContentLoaded', () => {
             statusEl.textContent = `${total} mutiara Arab bertasykil sedia didengar`;
           }
         }
+
+        // Sync reader Arabic per-paragraph buttons & play-all button
+        document.querySelectorAll('.tanzir-ar-para-row').forEach(row => {
+          const aIdx = row.getAttribute('data-ar-idx');
+          const on = Boolean(sc && sc.type === 'para' && String(sc.id) === String(aIdx));
+          row.classList.toggle('is-speaking', on);
+          const btn = row.querySelector('.btn-listen-ar-para');
+          if (btn) {
+            btn.classList.toggle('speaking', on);
+            btn.innerHTML = on ? '<span>⏹</span><span>Henti</span>' : '<span>🔊</span><span>Dengar</span>';
+          }
+        });
+        const playAllReaderBtn = document.getElementById('btnPlayAllArSubtopic');
+        if (playAllReaderBtn) {
+          const rOn = arSubtopicPlaylist.active || Boolean(sc && sc.type === 'para');
+          playAllReaderBtn.classList.toggle('speaking', rOn);
+          playAllReaderBtn.textContent = rOn ? '⏹ Henti Semua' : '▶ Dengar Semua';
+        }
+      }
+
+      function clearArSubtopicPlaylistTimer() {
+        if (arSubtopicPlaylist.timer) {
+          clearTimeout(arSubtopicPlaylist.timer);
+          arSubtopicPlaylist.timer = null;
+        }
+      }
+
+      function getPlayableArParas() {
+        const list = [];
+        document.querySelectorAll('.tanzir-ar-para-row[data-ar-idx]').forEach(row => {
+          const text = row.getAttribute('data-ar-tts') || '';
+          const idx = row.getAttribute('data-ar-idx');
+          if (text.trim()) list.push({ id: idx, text });
+        });
+        return list;
+      }
+
+      function playArSubtopicPlaylistAt(pos) {
+        if (!arSubtopicPlaylist.list.length) return;
+        const bounded = Math.max(0, Math.min(pos, arSubtopicPlaylist.list.length - 1));
+        arSubtopicPlaylist.index = bounded;
+        const item = arSubtopicPlaylist.list[bounded];
+        const row = document.querySelector(`.tanzir-ar-para-row[data-ar-idx="${CSS.escape(String(item.id))}"]`);
+        if (row) {
+          try { row.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) { }
+        }
+        speakArabicText(item.text, { type: 'para', id: String(item.id) }, () => {
+          if (!arSubtopicPlaylist.active) return;
+          const nxt = arSubtopicPlaylist.index + 1;
+          if (nxt >= arSubtopicPlaylist.list.length) {
+            arSubtopicPlaylist.active = false;
+            syncHikmahAudioUI();
+            showToast('Selesai membacakan semua perenggan Arab bahagian ini.');
+            return;
+          }
+          clearArSubtopicPlaylistTimer();
+          arSubtopicPlaylist.timer = setTimeout(() => {
+            if (arSubtopicPlaylist.active) playArSubtopicPlaylistAt(nxt);
+          }, 550);
+        });
       }
 
       function stopArabicSpeech() {
         clearHikmahPlaylistTimer();
+        clearArSubtopicPlaylistTimer();
         hikmahPlaylist.active = false;
+        arSubtopicPlaylist.active = false;
         state.ttsSessionId++;
         state.speakingScope = null;
         currentArabicUtterance = null;
@@ -3178,7 +3547,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ['خ', 'kh', 'al-akhḍar, khilāfah, akhlāq'],
         ['د', 'd', 'al-dākin, da‘wah, dīn'],
         ['ذ', 'dh', 'al-dhikr, dhimmah, al-nadhīr'],
-        ['ر', 'r', 'al-Rashid, risālah, rūḥ'],
+        ['ر', 'r', 'al-Rāsyid, risālah, rūḥ'],
         ['ز', 'z', 'zamān, zakāh, al-mīzān'],
         ['س', 's', 'siyāsah, salām, sakīnah'],
         ['ش', 'sy', 'syarī‘ah, syūrā, syu‘ūr'],
@@ -3742,6 +4111,445 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => window.scrollTo(0, keepY));
           });
         }
+      }
+
+      // ============================================================================
+      // EXTRAS VIEWS: MODUL & PETA (layer5), GLOSARI ISTILAH (layer6), ARKIB (layer7)
+      // ============================================================================
+      const EXTRAS = (typeof window !== 'undefined' && window.TANZIR_EXTRAS) || { modules: [], infographics: [], glossary: [], scholars: [], bibliography: [] };
+      const extrasState = { phase: 'all', glossaryQuery: '', glossaryCat: 'all', arkibView: 'footnotes', arkibEra: 'all', arkibQuery: '' };
+
+      function escExtrasHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtExtrasRich(s) {
+        return escExtrasHtml(s).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      }
+
+      function openPosterLightbox(poster) {
+        let dlg = document.getElementById('posterLightboxDialog');
+        if (!dlg) {
+          dlg = document.createElement('dialog');
+          dlg.id = 'posterLightboxDialog';
+          dlg.className = 'poster-lightbox-dialog';
+          dlg.innerHTML = `
+            <div class="poster-lightbox-head">
+              <h4 class="poster-lightbox-title" id="posterLightboxTitle"></h4>
+              <button type="button" class="icon-btn" id="closePosterLightbox" aria-label="Tutup poster">✕</button>
+            </div>
+            <div class="poster-lightbox-body">
+              <img id="posterLightboxImg" src="" alt="" />
+              <p class="poster-lightbox-caption" id="posterLightboxCaption"></p>
+            </div>`;
+          document.body.appendChild(dlg);
+          dlg.querySelector('#closePosterLightbox').addEventListener('click', () => dlg.close());
+          dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+        }
+        dlg.querySelector('#posterLightboxTitle').textContent = `${poster.badge || ''} · ${poster.title || ''}`;
+        const img = dlg.querySelector('#posterLightboxImg');
+        img.src = poster.img;
+        img.alt = poster.title || '';
+        dlg.querySelector('#posterLightboxCaption').textContent = poster.caption || '';
+        if (typeof dlg.showModal === 'function') dlg.showModal();
+        else dlg.setAttribute('open', '');
+      }
+
+      function renderModulView(container) {
+        const posters = EXTRAS.infographics || [];
+        const modules = EXTRAS.modules || [];
+        const phases = ['all', ...Array.from(new Set(modules.map(m => m.phase)))];
+
+        const hero = document.createElement('div');
+        hero.className = 'extras-hero-card';
+        hero.innerHTML = `
+          <h3>🗺️ Peta Konsep, Poster Infografik &amp; ${modules.length} Modul Kitab — Tanẓīr al-Taghyīr</h3>
+          <p>Ringkasan strategik teori perubahan politik Islam karya <strong>Asy-Syeikh Muḥammad Aḥmad al-Rāsyid</strong> merangkumi 9 faktor revolusi, <em>al-silmiyyah</em>, pemuda penekan, super inteligensi kolektif, kerajaan bayangan serta wawasan PBI.</p>
+        `;
+        container.appendChild(hero);
+
+        const posHdr = document.createElement('div');
+        posHdr.className = 'extras-section-title';
+        posHdr.innerHTML = `<span>🖼️ ${posters.length} Poster Infografik Strategi Perubahan (Klik untuk Perbesar)</span>`;
+        container.appendChild(posHdr);
+
+        const postersGrid = document.createElement('div');
+        postersGrid.className = 'posters-grid';
+        postersGrid.innerHTML = posters.length
+          ? posters.map((inf, idx) => `
+              <article class="extras-card poster-card">
+                <div class="extras-card-meta">
+                  <span class="extras-badge">${escExtrasHtml(inf.badge)}</span>
+                  <span class="extras-badge extras-badge-emerald">${escExtrasHtml(inf.badgeAr)}</span>
+                </div>
+                <img src="${escExtrasHtml(inf.img)}" alt="${escExtrasHtml(inf.title)}" data-poster-idx="${idx}" loading="lazy" />
+                <h4>${escExtrasHtml(inf.title)}</h4>
+                <p>${fmtExtrasRich(inf.caption)}</p>
+                <div class="extras-card-actions">
+                  <button type="button" class="hikmah-card-btn" data-zoom-poster="${idx}">🔍 Perbesar</button>
+                  <button type="button" class="hikmah-card-btn" data-jump-ch="${inf.targetCh}" data-jump-st="${inf.targetSt || 0}">📖 Buka Bab</button>
+                </div>
+              </article>
+            `).join('')
+          : '<div style="grid-column:1/-1;color:var(--text-muted);padding:1rem;">Infografik peta konsep sedang disediakan dalam Fasa D.</div>';
+        container.appendChild(postersGrid);
+
+        postersGrid.querySelectorAll('[data-zoom-poster], img[data-poster-idx]').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = parseInt(el.dataset.zoomPoster ?? el.dataset.posterIdx, 10);
+            if (posters[idx]) openPosterLightbox(posters[idx]);
+          });
+        });
+        postersGrid.querySelectorAll('[data-jump-ch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            navigateTo(parseInt(btn.dataset.jumpCh, 10), parseInt(btn.dataset.jumpSt || '0', 10), 'layer1');
+          });
+        });
+
+        const modHeading = document.createElement('div');
+        modHeading.className = 'extras-section-title';
+        modHeading.innerHTML = `<span>📚 ${modules.length} Modul Bahagian Kitab (Epigraf, Mukadimah, Bab 1–6, Khatimah, Epilog &amp; PBI)</span>`;
+        container.appendChild(modHeading);
+
+        const filterBar = document.createElement('div');
+        filterBar.className = 'hikmah-filter-chips';
+        filterBar.style.marginBottom = '1rem';
+        filterBar.innerHTML = phases.map(ph => `
+          <button type="button" class="hikmah-chip-btn ${extrasState.phase === ph ? 'active' : ''}" data-phase="${escExtrasHtml(ph)}">
+            ${ph === 'all' ? `Semua (${modules.length})` : escExtrasHtml(ph)}
+          </button>
+        `).join('');
+        container.appendChild(filterBar);
+
+        const modsGrid = document.createElement('div');
+        modsGrid.className = 'extras-grid-2';
+        container.appendChild(modsGrid);
+
+        function paintModules() {
+          const list = modules.filter(m => extrasState.phase === 'all' || m.phase === extrasState.phase);
+          modsGrid.innerHTML = list.map(m => `
+            <article class="extras-card">
+              <div class="extras-card-meta">
+                <span class="extras-badge">MODUL ${escExtrasHtml(m.num)} · ${escExtrasHtml(m.pages)}</span>
+                <span class="extras-badge extras-badge-emerald">${escExtrasHtml(m.phase)}</span>
+              </div>
+              <p class="extras-card-ar" dir="rtl" lang="ar">${escExtrasHtml(fmtTanzirAr(m.titleAr))}</p>
+              <h4>${escExtrasHtml(m.title)}</h4>
+              <p>${fmtExtrasRich(m.desc)}</p>
+              <div class="extras-card-actions">
+                <button type="button" class="hikmah-card-btn" data-jump-ch="${m.targetCh}" data-jump-st="${m.targetSt || 0}">Terokai Bahagian →</button>
+              </div>
+            </article>
+          `).join('');
+          modsGrid.querySelectorAll('[data-jump-ch]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              navigateTo(parseInt(btn.dataset.jumpCh, 10), parseInt(btn.dataset.jumpSt || '0', 10), 'layer1');
+            });
+          });
+        }
+        filterBar.querySelectorAll('[data-phase]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            extrasState.phase = btn.dataset.phase;
+            filterBar.querySelectorAll('[data-phase]').forEach(b => b.classList.toggle('active', b === btn));
+            paintModules();
+          });
+        });
+        paintModules();
+      }
+
+      function renderGlosariView(container) {
+        const allTerms = EXTRAS.glossary || [];
+        const cats = ['all', ...Array.from(new Set(allTerms.map(t => t.cat)))];
+
+        const hero = document.createElement('div');
+        hero.className = 'extras-hero-card';
+        hero.innerHTML = `
+          <h3>📚 Glosari Istilah Fiqh Perubahan &amp; Siyasah Syar‘iyyah — Tanẓīr al-Taghyīr</h3>
+          <p>Himpunan ${allTerms.length} istilah kunci teori perubahan politik Islam, *al-silmiyyah*, *al-dhurriyyah*, *al-dhakā’ al-khāriq*, *ḥukūmat ẓill* dan pengurusan saf lengkap dengan teks Arab bertasykil serta bacaan suara.</p>
+        `;
+        container.appendChild(hero);
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'extras-toolbar';
+        toolbar.innerHTML = `
+          <search class="extras-search-wrap">
+            <label for="glossaryFilterInput" class="sr-only">Cari istilah glosari Arab atau Rumi</label>
+            <span class="extras-search-icon" aria-hidden="true">🔍</span>
+            <input id="glossaryFilterInput" type="search" class="hikmah-search-input" placeholder="Cari istilah Arab (cth: السلمية), Rumi, atau huraian..." value="${escExtrasHtml(extrasState.glossaryQuery)}" autocomplete="off" />
+          </search>
+          <div class="hikmah-filter-chips" id="glossaryCatChips">
+            ${cats.map(c => `<button type="button" class="hikmah-chip-btn ${extrasState.glossaryCat === c ? 'active' : ''}" data-cat="${escExtrasHtml(c)}">${c === 'all' ? `Semua (${allTerms.length})` : escExtrasHtml(c)}</button>`).join('')}
+          </div>
+        `;
+        container.appendChild(toolbar);
+
+        const countEl = document.createElement('div');
+        countEl.className = 'extras-count-meta';
+        container.appendChild(countEl);
+
+        const grid = document.createElement('div');
+        grid.className = 'extras-grid-2';
+        container.appendChild(grid);
+
+        function paintGlossary() {
+          const q = normalizeSearchText(extrasState.glossaryQuery);
+          const filtered = allTerms.filter(item => {
+            if (extrasState.glossaryCat !== 'all' && item.cat !== extrasState.glossaryCat) return false;
+            if (!q) return true;
+            return normalizeSearchText(item.ar).includes(q)
+              || normalizeSearchText(item.term).includes(q)
+              || normalizeSearchText(item.def).includes(q)
+              || normalizeSearchText(item.cat).includes(q);
+          });
+          countEl.textContent = `Memaparkan ${filtered.length} daripada ${allTerms.length} istilah`;
+          if (!filtered.length) {
+            grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada istilah sepadan dengan kata kunci carian anda.</div>';
+            return;
+          }
+          grid.innerHTML = filtered.map((item, idx) => `
+            <article class="extras-card">
+              <div class="extras-card-meta">
+                <span class="extras-badge">${escExtrasHtml(item.cat)}</span>
+                <span class="extras-badge extras-badge-emerald">${escExtrasHtml((data.chapters[item.targetCh] || {}).number || 'BAB')}</span>
+              </div>
+              <div class="extras-card-ar-row">
+                <button type="button" class="btn-listen-ar-para" data-speak-glos="${idx}" title="Dengar bacaan Arab istilah ini" aria-label="Dengar bacaan Arab ${escExtrasHtml(item.term)}">🔊</button>
+                <p class="extras-card-ar" dir="rtl" lang="ar">${escExtrasHtml(fmtTanzirAr(item.ar))}</p>
+              </div>
+              <h4>${escExtrasHtml(item.term)}</h4>
+              <p>${fmtExtrasRich(item.def)}</p>
+              <div class="extras-card-actions">
+                <button type="button" class="hikmah-card-btn" data-jump-ch="${item.targetCh}" data-jump-st="${item.targetSt || 0}">📖 Lihat dalam Bab →</button>
+              </div>
+            </article>
+          `).join('');
+          grid.querySelectorAll('[data-speak-glos]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const item = filtered[parseInt(btn.dataset.speakGlos, 10)];
+              if (item && typeof speakArabicText === 'function') {
+                grid.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
+                btn.classList.add('speaking');
+                speakArabicText(item.ar, { type: 'extra', id: 'glos-' + btn.dataset.speakGlos }, () => {
+                  btn.classList.remove('speaking');
+                });
+              }
+            });
+          });
+          grid.querySelectorAll('[data-jump-ch]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              navigateTo(parseInt(btn.dataset.jumpCh, 10), parseInt(btn.dataset.jumpSt || '0', 10), 'layer1');
+            });
+          });
+        }
+        toolbar.querySelector('#glossaryFilterInput')?.addEventListener('input', (e) => {
+          extrasState.glossaryQuery = e.target.value;
+          paintGlossary();
+        });
+        toolbar.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            extrasState.glossaryCat = btn.dataset.cat;
+            toolbar.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('active', b === btn));
+            paintGlossary();
+          });
+        });
+        paintGlossary();
+      }
+
+      function buildAllFootnotesIndex() {
+        const out = [];
+        (data.chapters || []).forEach((ch, chIdx) => {
+          (ch.subtopics || []).forEach((sub, subIdx) => {
+            (sub.footnotes || []).forEach((fn) => {
+              const fId = (typeof fn === 'object' && fn !== null) ? (fn.id ?? fn.number) : fn;
+              let fText = (typeof fn === 'object' && fn !== null) ? (fn.text || '') : '';
+              if (!fText && ch.footnotes) {
+                const found = ch.footnotes.find(f => (typeof f === 'object' ? f.id : f) == fId);
+                if (found) fText = (typeof found === 'object') ? found.text : found;
+              }
+              out.push({ id: fId, text: fText, chIdx, subIdx, chNum: ch.number, subTitle: sub.title });
+            });
+          });
+        });
+        return out;
+      }
+
+      function renderArkibView(container) {
+        const allFootnotes = buildAllFootnotesIndex();
+        const allScholars = EXTRAS.scholars || [];
+        const allBib = EXTRAS.bibliography || [];
+
+        const hero = document.createElement('div');
+        hero.className = 'extras-hero-card';
+        hero.innerHTML = `
+          <h3>🗂️ Nota Kaki Takhrij, Tokoh Ulama &amp; Bibliografi Rujukan</h3>
+          <p>Arkib sumber ilmiah lengkap kitab <em>Tanẓīr al-Taghyīr</em>: ${allFootnotes.length} nota kaki rujukan teks, ${allScholars.length} profil tokoh klasik serta pemikir moden, dan ${allBib.length} kategori bibliografi kitab.</p>
+        `;
+        container.appendChild(hero);
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'extras-toolbar';
+        toolbar.innerHTML = `
+          <search class="extras-search-wrap">
+            <label for="arkibSearchInput" class="sr-only">Cari nota kaki, tokoh ulama, atau kitab rujukan</label>
+            <span class="extras-search-icon" aria-hidden="true">🔍</span>
+            <input id="arkibSearchInput" type="search" class="hikmah-search-input" placeholder="Cari nombor nota, nama tokoh (cth: al-Juwainī), atau kitab..." value="${escExtrasHtml(extrasState.arkibQuery)}" autocomplete="off" />
+          </search>
+          <div class="extras-filter-row">
+            <div class="extras-seg-group" id="arkibViewSeg" role="group" aria-label="Pilih Paparan Arkib">
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibView === 'footnotes' ? 'active' : ''}" data-aview="footnotes">Nota Kaki (${allFootnotes.length})</button>
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibView === 'scholars' ? 'active' : ''}" data-aview="scholars">Tokoh Ulama (${allScholars.length})</button>
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibView === 'bibliography' ? 'active' : ''}" data-aview="bibliography">Bibliografi (${allBib.length})</button>
+            </div>
+            <div class="extras-seg-group" id="arkibEraSeg" role="group" aria-label="Tapis Era Tokoh" style="${extrasState.arkibView === 'scholars' ? '' : 'display:none;'}">
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibEra === 'all' ? 'active' : ''}" data-era="all">Semua</button>
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibEra === 'klasik' ? 'active' : ''}" data-era="klasik">Klasik</button>
+              <button type="button" class="hikmah-chip-btn ${extrasState.arkibEra === 'moden' ? 'active' : ''}" data-era="moden">Moden</button>
+            </div>
+          </div>
+        `;
+        container.appendChild(toolbar);
+
+        const countEl = document.createElement('div');
+        countEl.className = 'extras-count-meta';
+        container.appendChild(countEl);
+
+        const box = document.createElement('div');
+        container.appendChild(box);
+
+        function paintArkib() {
+          const qRaw = (extrasState.arkibQuery || '').trim();
+          const q = normalizeSearchText(qRaw);
+          if (extrasState.arkibView === 'footnotes') {
+            const filtered = allFootnotes.filter(fn => {
+              if (!q) return true;
+              return String(fn.id) === qRaw
+                || normalizeSearchText(fn.text).includes(q)
+                || normalizeSearchText(fn.subTitle).includes(q)
+                || normalizeSearchText(fn.chNum).includes(q);
+            });
+            countEl.textContent = `Memaparkan ${filtered.length} daripada ${allFootnotes.length} nota kaki rujukan`;
+            box.className = 'extras-fn-list';
+            if (!filtered.length) {
+              box.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--text-muted);">Tiada nota kaki sepadan.</div>';
+              return;
+            }
+            box.innerHTML = filtered.map(fn => `
+              <article class="extras-fn-card">
+                <div class="extras-card-meta">
+                  <span class="extras-badge">Nota [${escExtrasHtml(fn.id)}]</span>
+                  <span class="extras-badge extras-badge-emerald">${escExtrasHtml(fn.chNum)} · ${escExtrasHtml(fn.subTitle)}</span>
+                </div>
+                <div class="extras-fn-text">${fmtExtrasRich(fn.text)}</div>
+                <div>
+                  <button type="button" class="hikmah-card-btn" data-jump-ch="${fn.chIdx}" data-jump-st="${fn.subIdx}">📖 Baca Subtopik →</button>
+                </div>
+              </article>
+            `).join('');
+            box.querySelectorAll('[data-jump-ch]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                navigateTo(parseInt(btn.dataset.jumpCh, 10), parseInt(btn.dataset.jumpSt || '0', 10), 'layer1');
+              });
+            });
+            return;
+          }
+
+          if (extrasState.arkibView === 'scholars') {
+            const filtered = allScholars.filter(s => {
+              if (extrasState.arkibEra !== 'all' && s.era !== extrasState.arkibEra) return false;
+              if (!q) return true;
+              return normalizeSearchText(s.name).includes(q)
+                || normalizeSearchText(s.nameAr).includes(q)
+                || normalizeSearchText(s.field).includes(q)
+                || normalizeSearchText(s.mainWorks).includes(q)
+                || normalizeSearchText(s.bio).includes(q)
+                || normalizeSearchText(s.contribution).includes(q);
+            });
+            countEl.textContent = `Memaparkan ${filtered.length} daripada ${allScholars.length} tokoh ulama & pemikir rujukan`;
+            box.className = 'extras-grid-2';
+            if (!filtered.length) {
+              box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada tokoh ulama sepadan.</div>';
+              return;
+            }
+            box.innerHTML = filtered.map((s, idx) => `
+              <article class="extras-card">
+                <div class="extras-card-meta">
+                  <span class="extras-badge ${s.era === 'klasik' ? '' : 'extras-badge-emerald'}">${s.era === 'klasik' ? 'Ulama Klasik' : 'Tokoh Moden'}</span>
+                  <span class="extras-badge">${escExtrasHtml(s.dates)}</span>
+                </div>
+                <div class="extras-card-ar-row">
+                  <button type="button" class="btn-listen-ar-para" data-speak-sch="${idx}" title="Dengar sebutan nama Arab tokoh" aria-label="Dengar sebutan Arab ${escExtrasHtml(s.name)}">🔊</button>
+                  <p class="extras-card-ar" dir="rtl" lang="ar">${escExtrasHtml(fmtTanzirAr(s.nameAr))}</p>
+                </div>
+                <h4>${escExtrasHtml(s.name)}</h4>
+                <p style="font-size:0.82rem;color:var(--gold-light);font-weight:600;">${escExtrasHtml(s.field)} · ${escExtrasHtml(s.citations)}</p>
+                <p><strong>Karya Dipetik:</strong> ${fmtExtrasRich(s.mainWorks)}</p>
+                <p>${fmtExtrasRich(s.bio)}</p>
+                <p><strong>Sumbangan dalam Tanẓīr:</strong> ${fmtExtrasRich(s.contribution)}</p>
+              </article>
+            `).join('');
+            box.querySelectorAll('[data-speak-sch]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const s = filtered[parseInt(btn.dataset.speakSch, 10)];
+                if (s && typeof speakArabicText === 'function') {
+                  box.querySelectorAll('.btn-listen-ar-para.speaking').forEach(b => b.classList.remove('speaking'));
+                  btn.classList.add('speaking');
+                  speakArabicText(s.nameAr, { type: 'extra', id: 'sch-' + btn.dataset.speakSch }, () => {
+                    btn.classList.remove('speaking');
+                  });
+                }
+              });
+            });
+            return;
+          }
+
+          const filteredCats = allBib.map(cat => {
+            const books = (cat.books || []).filter(bk => {
+              if (!q) return true;
+              return normalizeSearchText(bk.title).includes(q)
+                || normalizeSearchText(bk.author).includes(q)
+                || normalizeSearchText(cat.category).includes(q);
+            });
+            return { ...cat, books };
+          }).filter(cat => cat.books.length > 0);
+
+          const totalBooks = filteredCats.reduce((acc, c) => acc + c.books.length, 0);
+          countEl.textContent = `Memaparkan ${totalBooks} karya rujukan merentas ${filteredCats.length} kategori`;
+          box.className = 'extras-grid-2';
+          if (!filteredCats.length) {
+            box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada kitab atau karya rujukan sepadan.</div>';
+            return;
+          }
+          box.innerHTML = filteredCats.map(cat => `
+            <article class="extras-card">
+              <p class="extras-card-ar" dir="rtl" lang="ar">${escExtrasHtml(fmtTanzirAr(cat.categoryAr))}</p>
+              <h4>${escExtrasHtml(cat.category)}</h4>
+              <ol class="bib-ordered-list">
+                ${cat.books.map(bk => `<li><strong>${escExtrasHtml(bk.title)}</strong> — ${fmtExtrasRich(bk.author)}</li>`).join('')}
+              </ol>
+            </article>
+          `).join('');
+        }
+
+        const eraSegEl = toolbar.querySelector('#arkibEraSeg');
+        toolbar.querySelector('#arkibSearchInput')?.addEventListener('input', (e) => {
+          extrasState.arkibQuery = e.target.value;
+          paintArkib();
+        });
+        toolbar.querySelectorAll('[data-aview]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            extrasState.arkibView = btn.dataset.aview;
+            toolbar.querySelectorAll('[data-aview]').forEach(b => b.classList.toggle('active', b === btn));
+            if (eraSegEl) eraSegEl.style.display = extrasState.arkibView === 'scholars' ? '' : 'none';
+            paintArkib();
+          });
+        });
+        toolbar.querySelectorAll('[data-era]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            extrasState.arkibEra = btn.dataset.era;
+            toolbar.querySelectorAll('[data-era]').forEach(b => b.classList.toggle('active', b === btn));
+            paintArkib();
+          });
+        });
+        paintArkib();
       }
 
       // Initial Boot - Sentiasa buka Versi Penuh (Layer 1) & Bab Pembuka

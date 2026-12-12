@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#052e16">
-  <meta name="description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta name="description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad al-Rāsyid rahimahullah.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Tanẓīr al-Taghyīr | Teori Integrasi Perubahan Politik Islam</title>
@@ -13,14 +13,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://teorisasi-taghyir.pages.dev/">
   <meta property="og:title" content="Tanẓīr al-Taghyīr | Teori Integrasi Perubahan Politik Islam">
-  <meta property="og:description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta property="og:description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad al-Rāsyid rahimahullah.">
   <meta property="og:image" content="https://teorisasi-taghyir.pages.dev/images/cover_revitalized_vibrant_tanzir.jpg">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://teorisasi-taghyir.pages.dev/">
   <meta name="twitter:title" content="Tanẓīr al-Taghyīr | Teori Integrasi Perubahan Politik Islam">
-  <meta name="twitter:description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad ar-Rasyid rahimahullah.">
+  <meta name="twitter:description" content="Aplikasi Web Progresif (PWA) Tanẓīr al-Taghyīr (تنظير التغيير: النظرية التكاملية للتغيير السياسي الإسلامي) karya Asy-Syeikh Muhammad Ahmad al-Rāsyid rahimahullah.">
   <meta name="twitter:image" content="https://teorisasi-taghyir.pages.dev/images/cover_revitalized_vibrant_tanzir.jpg">
   
   <link rel="icon" type="image/jpeg" href="./images/cover_revitalized_vibrant_tanzir.jpg">
@@ -252,7 +252,7 @@ window.togglePeradabanModal = function(show) {
   <!-- ================= APP HEADER ================= -->
   <header class="app-header">
     <div class="brand-wrapper" id="brandHomeBtn">
-      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu Kandungan Tanẓīr al-Taghyīr" title="Buka Menu Kandungan (11 Bahagian & 190 Topik)">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka Menu Kandungan Tanẓīr al-Taghyīr" title="Buka Menu Kandungan (11 Bahagian & 186 Topik)">
         <svg class="menu-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -281,17 +281,28 @@ window.togglePeradabanModal = function(show) {
         <button class="layer-btn" id="btnLayerKuiz" role="tab" aria-selected="false">
           📝 <span>Kuiz (86)</span>
         </button>
-        <button class="layer-btn" id="btnHeaderPeradaban" role="tab" aria-selected="false" title="Wawasan Ummah Fadhilah &amp; PBI" onclick="openPeradabanModal()">
-          🌍 <span>Ummah &amp; PBI</span>
+        <button class="layer-btn" id="btnLayerModul" role="tab" aria-selected="false">
+          🗺️ <span>Modul &amp; Peta</span>
         </button>
-        <button class="layer-btn" id="openTranslitBtn" role="button" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
-          <svg style="width:15px;height:15px;vertical-align:-2px;margin-right:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>Transliterasi</span>
+        <button class="layer-btn" id="btnLayerGlosari" role="tab" aria-selected="false">
+          📚 <span>Glosari Istilah</span>
+        </button>
+        <button class="layer-btn" id="btnLayerArkib" role="tab" aria-selected="false">
+          🗂️ <span>Nota &amp; Arkib</span>
         </button>
       </div>
 
-      <button class="icon-btn" id="themeToggleBtn" title="Tukar Tema (Gelap/Cerah)" aria-label="Tukar Tema">
-        ☀️
-      </button>
+      <div class="header-tools">
+        <button class="header-tool-pill header-tool-peradaban" id="btnHeaderPeradaban" type="button" title="Wawasan Ummah Fadhilah &amp; Peradaban Baru Islam (PBI)" onclick="openPeradabanModal()">
+          <span aria-hidden="true">🌍</span><span class="tool-pill-text">Ummah &amp; PBI</span>
+        </button>
+        <button class="header-tool-pill" id="openTranslitBtn" type="button" aria-label="Buka Kaedah Transliterasi Arab–Rumi" title="Panduan Kaedah Transliterasi Arab–Rumi Aplikasi" onclick="openTranslitModal()">
+          <svg style="width:15px;height:15px;vertical-align:-2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span class="tool-pill-text">Transliterasi</span>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="Tukar Tema (Gelap/Cerah)" aria-label="Tukar Tema">
+          ☀️
+        </button>
+      </div>
     </div>
   </header>
 
@@ -344,7 +355,7 @@ window.togglePeradabanModal = function(show) {
         <h2 class="hero-title">TANẒĪR AL-TAGHYĪR <span class="hero-ar-title">(تَنْظِيرُ التَّغْيِيرِ)</span></h2>
         <div style="font-size: 1.15rem; font-weight: 700; color: var(--gold-light); margin: -4px 0 10px 0; letter-spacing: 0.5px;">Membina Teori Integrasi Perubahan Politik Islam</div>
         <p class="hero-desc">
-          Karya agung Asy-Syeikh Muhammad Ahmad ar-Rasyid (رحمه الله) yang menghuraikan Fiqh Siyasah Syar'iyyah, Falsafah Ketamadunan, Kuasa Massa Sivil & Teori Integrasi Perubahan Politik Islam demi pembinaan Ummah Fadhilah & Kuasa Nasional.
+          Karya agung Asy-Syeikh Muhammad Ahmad al-Rāsyid (رحمه الله) yang menghuraikan Fiqh Siyasah Syar'iyyah, Falsafah Ketamadunan, Kuasa Massa Sivil & Teori Integrasi Perubahan Politik Islam demi pembinaan Ummah Fadhilah & Kuasa Nasional.
         </p>
         <div class="hero-stats">
           <div class="stat-item">
@@ -394,6 +405,15 @@ window.togglePeradabanModal = function(show) {
         <div class="reading-toolbar">
           <div class="mode-indicator">
             <span id="activeModeBadge">Versi Lengkap (Terjemahan Penuh)</span>
+          </div>
+
+          <div class="dwibahasa-toolbar" role="region" aria-label="Kawalan Mod Paparan Bahasa">
+            <div class="lang-mode-group" id="langModeGroup" role="group" aria-label="Mod Paparan Bahasa">
+              <button type="button" class="tool-btn lang-mode-btn active" data-lang="bilingual" aria-pressed="true" title="Papar Teks Melayu &amp; Arab Secara Selari">Selari M/A</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="melayu" aria-pressed="false" title="Papar Teks Bahasa Melayu Sahaja">BM</button>
+              <button type="button" class="tool-btn lang-mode-btn" data-lang="arab" aria-pressed="false" title="Papar Teks Bahasa Arab Sahaja">BA</button>
+            </div>
+            <button type="button" class="tool-btn tasykil-btn active" id="btnToggleTasykil" aria-pressed="true" title="Hidupkan atau padamkan baris tasykil Arab">Tasykil: HIDUP</button>
           </div>
 
           <div class="tools-group">
@@ -494,7 +514,7 @@ window.togglePeradabanModal = function(show) {
         <button class="icon-btn tarbiah-modal-close" id="btnClosePeradabanModal" onclick="closePeradabanModal()" aria-label="Tutup">✕</button>
       </div>
       <h3 class="tarbiah-modal-title peradaban-modal-title">Ummah Fadhilah &amp; Peradaban Baru Islam</h3>
-      <p class="tarbiah-modal-subtitle peradaban-modal-subtitle">Sumbangan Kitab Tanẓīr al-Taghyīr (Asy-Syeikh Muhammad Ahmad ar-Rasyid) Sebagai Enjin Operasi Peralihan Kuasa, Sains Kuantum &amp; Membina Kerajaan Bayangan Peradaban</p>
+      <p class="tarbiah-modal-subtitle peradaban-modal-subtitle">Sumbangan Kitab Tanẓīr al-Taghyīr (Asy-Syeikh Muhammad Ahmad al-Rāsyid) Sebagai Enjin Operasi Peralihan Kuasa, Sains Kuantum &amp; Membina Kerajaan Bayangan Peradaban</p>
 
       <!-- Pautan Fail Dokumen PDF Sedia Digunakan (2 Kad Persis Imej 2) -->
       <div class="peradaban-download-panel">
@@ -556,7 +576,7 @@ window.togglePeradabanModal = function(show) {
             </div>
           </div>
           <p class="peradaban-desc-text">
-            <strong>Meruntuhkan Teologi Pasif:</strong> Menolak fahaman Murji'ah moden yang mewajibkan taat kepada pemerintah zalim. Bersandarkan pandangan Al-Imam al-Haramain al-Juwaini dalam kitab <em>Ghiyāth al-Umam</em>, <em>Tanẓīr</em> membuktikan bahawa melucutkan penguasa yang zalim atau lemah (<em>al-'ājiz</em>) adalah sah di sisi syarak.
+            <strong>Meruntuhkan Teologi Pasif:</strong> Menolak fahaman Murji'ah moden yang mewajibkan taat kepada pemerintah zalim. Bersandarkan pandangan Al-Imam al-Haramain al-Juwaynī dalam kitab <em>Ghiyāth al-Umam</em>, <em>Tanẓīr</em> membuktikan bahawa melucutkan penguasa yang zalim atau lemah (<em>al-'ājiz</em>) adalah sah di sisi syarak.
           </p>
           <p class="peradaban-desc-text" style="color:#94a3b8; font-size:0.8rem; margin-top:4px;">
             <strong>Menolak Kudeta Tentera:</strong> Menolak jalan rampasan kuasa bersenjata yang hanya melahirkan kasta kediktatoran baharu; mengembalikan kedaulatan kepada rakyat melalui mobilisasi sivil berdisiplin.
@@ -748,11 +768,12 @@ window.togglePeradabanModal = function(show) {
   </div>
 
   <!-- Data Scripts (Offline Direct Access) -->
-  <script src="./data/tanzir_quotes.js?v=20261121_v377_mukadimah_rumi_quote_ltr"></script>
-  <script src="./data/tanzir_data.js?v=v402_clean"></script>
-  <script src="./data/tanzir_quiz.js?v=v405_quiz5jenis"></script>
+  <script src="./data/tanzir_quotes.js?v=v501_dwibahasa"></script>
+  <script src="./data/tanzir_data.js?v=v501_dwibahasa"></script>
+  <script src="./data/tanzir_quiz.js?v=v501_dwibahasa"></script>
+  <script src="./data/tanzir_extras.js?v=v501_dwibahasa"></script>
   <!-- Application Core Script -->
-  <script src="./js/app.js?v=v407_translit"></script>
+  <script src="./js/app.js?v=v501_dwibahasa"></script>
   <script defer src="./js/baqarah-player.js?v=1"></script>
 </body>
 </html>

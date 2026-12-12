@@ -235,7 +235,7 @@
       q: 'Pilih maklumat yang BETUL daripada perbincangan Bab 1 Tanẓīr al-Taghyīr:',
       opts: [
         'Menjelaskan pegangan mazhab salaf dalam menghadapi diktator berserta wasilah hikmah',
-        'Membahas ketetapan Imam Hasan al-Banna, Sayyid Qutb, analisis Prof. Ja‘far Sheikh Idris, dan kearifan Umar al-Tilmisani',
+        'Membahas ketetapan Imam Hasan al-Banna, Sayyid Quṭb, analisis Prof. Ja‘far Sheikh Idris, dan kearifan Umar al-Tilmisani',
         'Menghuraikan hakikat senjata El Alamein, Pegawai Bebas dan tamsil "Kuku Singa di Jambatan Qasr al-Nil"',
         'Mengkafirkan seluruh pemimpin gerakan Islam yang memilih jalan damai'
       ],
@@ -578,7 +578,7 @@
       q: 'Mengapakah Bab 4 melakukan kritik berani mengenai lompang seni visual dakwah dan menyentuh animasi 100 saat serta watak "Handzalah"?',
       opts: [
         'Untuk mengharamkan seluruh bentuk animasi dan ilustrasi kesedaran',
-        'Untuk menuntut gerakan mengisi kekosongan seni visual bermoral, filem pendek dan animasi berimpak tinggi bagi mendidik emosi umat sepertimana kekuatan simbolik Handzalah dan puisi Sayyid Qutb 1933',
+        'Untuk menuntut gerakan mengisi kekosongan seni visual bermoral, filem pendek dan animasi berimpak tinggi bagi mendidik emosi umat sepertimana kekuatan simbolik Handzalah dan puisi Sayyid Quṭb 1933',
         'Untuk menyuruh pendakwah menjadi pelukis komersial tanpa prinsip',
         'Kerana puisi dan seni langsung tidak mempengaruhi pemuda'
       ],
@@ -610,10 +610,10 @@
       exp: 'Jaringan pemikiran haraki dan ketahanan jiwa murni mengekalkan wibawa pemuda di tengah arus siber dan meydan terbuka.'
     },
     {
-      groupId: 'g5', type: 'multi', topic: 'Dimensi Emosi, Puisi Sayyid Qutb 1933 & Pemuda Siber (Bab 4)',
+      groupId: 'g5', type: 'multi', topic: 'Dimensi Emosi, Puisi Sayyid Quṭb 1933 & Pemuda Siber (Bab 4)',
       q: 'Pilih unsur-unsur pembaharuan yang diketengahkan dalam Bab 4 (Ḥarakat al-Ḥayāh Taghyīr):',
       opts: [
-        'Mengiktiraf dimensi emosi dan kesenian termasuk mengangkat puisi kebebasan langka Sayyid Qutb (1933)',
+        'Mengiktiraf dimensi emosi dan kesenian termasuk mengangkat puisi kebebasan langka Sayyid Quṭb (1933)',
         'Mengerahkan kepimpinan digital ("kuasa foton"), animasi pendek 100 saat dan kelincahan pemuda siber',
         'Menggabungkan kelebihan organisasi global serta khidmat kemasyarakatan ummah',
         'Menolak penggunaan media digital dan animasi dakwah sebagai bidaah moden'
@@ -639,7 +639,7 @@
       pairs: [
         { a: 'Kuasa Foton & Digital', b: 'Kepimpinan dunia siber, rangkaian internet dan optik moden' },
         { a: 'Gigi Roda & Mihrab', b: 'Kesepaduan pembangunan industri/mesin dengan ibadah kepada Allah' },
-        { a: 'Puisi Sayyid Qutb 1933', b: 'Warisan emosi dan kesenian kebebasan yang membangkitkan jiwa' },
+        { a: 'Puisi Sayyid Quṭb 1933', b: 'Warisan emosi dan kesenian kebebasan yang membangkitkan jiwa' },
         { a: 'Kritik Watak Handzalah & Animasi', b: 'Gesaan mengisi lompang seni visual serta animasi 100 saat dakwah' }
       ],
       exp: 'Bab 4 merangkai seni, emosi, keimanan dan teknologi digital menjadi kuasa gerak perubahan.'
