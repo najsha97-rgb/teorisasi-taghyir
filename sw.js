@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v501_dwibahasa-extras-tts4';
+const CACHE_NAME = 'v501_dwibahasa-extras-tts5';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=v501_dwibahasa',
