@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v501_dwibahasa-extras-tts5';
+const CACHE_NAME = 'v501_dwibahasa-extras-r2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=v501_dwibahasa',
@@ -6,7 +6,7 @@ const ASSETS_TO_CACHE = [
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
   './css/style.css?v=v501_dwibahasa',
-  './js/app.js?v=v501_dwibahasa',
+  './js/app.js?v=v501_dwibahasa_r2',
   './data/tanzir_data.js?v=v501_dwibahasa',
   './data/tanzir_quiz.js?v=v501_dwibahasa',
   './data/tanzir_quotes.js?v=v501_dwibahasa',
@@ -47,6 +47,9 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.headers.has('range') || /\.mp3(\?|$)/i.test(event.request.url)) return;
+  if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );
