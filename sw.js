@@ -1,11 +1,11 @@
-const CACHE_NAME = 'v501_dwibahasa-extras-r2';
+const CACHE_NAME = 'v502_pbi_light';
 const ASSETS_TO_CACHE = [
   './',
-  './index.html?v=v501_dwibahasa',
+  './index.html?v=v502_pbi_light',
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v501_dwibahasa',
+  './css/style.css?v=v502_pbi_light',
   './js/app.js?v=v501_dwibahasa_r2',
   './data/tanzir_data.js?v=v501_dwibahasa',
   './data/tanzir_quiz.js?v=v501_dwibahasa',
