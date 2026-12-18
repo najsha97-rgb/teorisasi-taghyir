@@ -1,5 +1,6 @@
-const CACHE_NAME = 'v502_pbi_light-pbi-buku';
+const CACHE_NAME = 'v502_pbi_light-pbi-buku-infaq';
 const ASSETS_TO_CACHE = [
+  './images/qr-infaq-duitnow.jpg',
   './',
   './index.html?v=v502_pbi_light',
   './manifest.json',
