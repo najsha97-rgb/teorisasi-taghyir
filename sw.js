@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v502_pbi_light';
+const CACHE_NAME = 'v502_pbi_light-pbi-buku';
 const ASSETS_TO_CACHE = [
   './',
   './index.html?v=v502_pbi_light',
@@ -23,7 +23,7 @@ const ASSETS_TO_CACHE = [
   './images/infografik-04.svg',
   './images/infografik-05.svg',
   './images/infografik-06.svg',
-  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_Tetralogi_Al-Rasyid.pdf',
+  './Gagasan_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
   './Sumbangan_Tanzir_Al_Taghyir_Dalam_Ummah_Fadhilah_Kuasa_Nasional_dan_PBI.pdf',
   './js/baqarah-player.js?v=1',
 ];

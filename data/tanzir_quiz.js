@@ -15,8 +15,8 @@
   window.TANZIR_QUIZ = [
     // ===================== G1: KULIT & MUKADIMAH (14: 5s, 3m, 2mt, 2tf, 2f) =====================
     {
-      groupId: 'g1', type: 'single', topic: 'Asal Usul Kitab Tanẓīr al-Taghyīr',
-      q: 'Bagaimanakah lahirnya gagasan dan catatan asal kitab Tanẓīr al-Taghyīr oleh Syeikh Muhammad Ahmad al-Rasyid?',
+      groupId: 'g1', type: 'single', topic: 'Asal Usul Buku Tanẓīr al-Taghyīr',
+      q: 'Bagaimanakah lahirnya gagasan dan catatan asal buku Tanẓīr al-Taghyīr oleh Syeikh Muhammad Ahmad al-Rasyid?',
       opts: [
         'Sebagai tesis akademik universiti Barat tentang sekularisme',
         'Daripada intipati syarahan panjang berjam-jam kepada puluhan pimpinan dakwah sejurus tumbangnya diktator Mesir demi memandu angkatan pemuda perubahan',
@@ -103,7 +103,7 @@
       q: 'Pilih peranan sebenar rangkaian tarbiah sebagaimana dirakamkan dalam Mukadimah:',
       opts: [
         'Menghasilkan kader yang berani menolak kehinaan dan kebatilan',
-        'Menyuntik modal maknawi melalui pengisian usrah serta pembacaan kitab fikrah haraki',
+        'Menyuntik modal maknawi melalui pengisian usrah serta pembacaan buku fikrah haraki',
         'Menggembleng kepimpinan murabbi di segenap peringkat masyarakat',
         'Mendidik ahli agar selesa dengan kezaliman penguasa'
       ],
@@ -148,13 +148,13 @@
       groupId: 'g1', type: 'fill', topic: 'Lengkapkan Asal-Usul & Sunnatullah Mukadimah',
       q: 'Lengkapkan fakta asas Mukadimah Tanẓīr al-Taghyīr:',
       parts: [
-        'Isi kitab ini berpunca daripada syarahan kepada puluhan pimpinan dakwah sejurus tumbangnya [0] Mesir; sambil mengingatkan bahawa perubahan sosial mengikut [1] sejarah dan menolak khayalan utopia kesempurnaan.'
+        'Isi buku ini berpunca daripada syarahan kepada puluhan pimpinan dakwah sejurus tumbangnya [0] Mesir; sambil mengingatkan bahawa perubahan sosial mengikut [1] sejarah dan menolak khayalan utopia kesempurnaan.'
       ],
       blanks: [
         { opts: ['diktator', 'mufti', 'ulama'], ans: 0 },
         { opts: ['sunnatullah', 'kehendak tentera asing', 'nasib rambang'], ans: 0 }
       ],
-      exp: 'Kitab ini merumus sunnatullah perubahan politik berpandukan pengalaman kejatuhan diktator.'
+      exp: 'Buku ini merumus sunnatullah perubahan politik berpandukan pengalaman kejatuhan diktator.'
     },
     {
       groupId: 'g1', type: 'fill', topic: 'Lengkapkan Modal Tarbiah Mukadimah',
@@ -853,7 +853,7 @@
     },
     {
       groupId: 'g7', type: 'multi', topic: 'Lima Hakikat Jaminan Kelangsungan & Piagam Universiti (Khatimah)',
-      q: 'Tandakan perkara-perkara yang dimuatkan dalam Penutup (Khatimah) kitab Tanẓīr al-Taghyīr:',
+      q: 'Tandakan perkara-perkara yang dimuatkan dalam Penutup (Khatimah) buku Tanẓīr al-Taghyīr:',
       opts: [
         'Keberanian mengisytiharkan kebenaran dan menolak rasa takut selain Allah',
         'Tiga Fasa Nasyid Perubahan dan pengiktirafan Piagam Universiti sebagai benteng belia sedar',
@@ -902,7 +902,7 @@
         { opts: ['seribu', 'sifar', 'separuh'], ans: 0 },
         { opts: ['Universiti', 'Kilang Asing', 'Sukan'], ans: 0 }
       ],
-      exp: 'Keteguhan keyakinan terhadap nilai pengorbanan dan kebangkitan mahasiswa menutup kitab ini.'
+      exp: 'Keteguhan keyakinan terhadap nilai pengorbanan dan kebangkitan mahasiswa menutup buku ini.'
     },
 
     // ===================== G8: EPILOG KRITIS & SUMBANGAN PBI (8: 3s, 1m, 1mt, 1tf, 2f) =====================
@@ -912,7 +912,7 @@
       opts: [
         'Menganggap setiap pandangan taktikal 2012 sebagai wahyu mutlak tanpa boleh dinilai semula',
         'Menghormati ilmuwan agung bukanlah dengan menguduskan ijtihad mereka tanpa semakan, sebaliknya meneruskan keberanian berijtihad, menilai realiti jujur dan menampal kelompongan strategi (2012 vs 2026)',
-        'Menolak keseluruhan kitab ulama haraki terdahulu',
+        'Menolak keseluruhan buku ulama haraki terdahulu',
         'Menyembunyikan jurang pelaksanaan di lapangan'
       ],
       ans: 1,
@@ -920,7 +920,7 @@
     },
     {
       groupId: 'g8', type: 'single', topic: 'Kedudukan Tanẓīr al-Taghyīr berbanding Tetralogi Awal',
-      q: 'Bagaimanakah Bahagian Sumbangan Peradaban (Bab 11) membezakan fungsi Tetralogi Awal al-Rasyid dengan kitab Tanẓīr al-Taghyīr?',
+      q: 'Bagaimanakah Bahagian Sumbangan Peradaban (Bab 11) membezakan fungsi Tetralogi Awal al-Rasyid dengan buku Tanẓīr al-Taghyīr?',
       opts: [
         'Tanẓīr memansuhkan pengisian kerohanian al-Raqā’iq',
         'Tetralogi Awal (al-Munṭalaq, al-‘Awā’iq, al-Raqā’iq, al-Masār) membina asas dalaman dakwah, manakala Tanẓīr al-Taghyīr menjadi mahkota luaran enjin operasi pemerintahan, sains kuantum dan kerajaan bayangan sifar rasuah',

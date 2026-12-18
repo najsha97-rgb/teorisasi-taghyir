@@ -1081,7 +1081,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nextChCard.innerHTML = `
             <div class="next-jump-info">
               <span class="next-jump-label">Selesai Bahagian Epigraf</span>
-              <h4 class="next-jump-title">Teruskan Membaca: MUKADIMAH KITAB</h4>
+              <h4 class="next-jump-title">Teruskan Membaca: MUKADIMAH BUKU</h4>
               <p class="next-jump-desc">Masuki wacana ilmiah induk Asy-Syeikh Muhammad Ahmad ar-Rasyid mengenai Teori Integrasi Perubahan Politik Islam.</p>
             </div>
             <button type="button" class="next-jump-btn" id="btnJumpToMukadimah">
@@ -1662,7 +1662,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <button class="summary-nav-btn" id="btnPrevSubSummary" ${state.currentSubtopic > 0 ? '' : 'disabled'} title="Pergi ke ringkasan subtajuk sebelumnya">
                 <span>«</span> Subtajuk Sebelumnya
               </button>
-              <button class="summary-jump-btn" id="btnJumpToFullText" title="Buka huraian penuh subtajuk ini dalam kitab">
+              <button class="summary-jump-btn" id="btnJumpToFullText" title="Buka huraian penuh subtajuk ini dalam buku">
                 <span>📖</span> Baca Teks Penuh Subtajuk Ini
               </button>
               <button class="summary-nav-btn" id="btnNextSubSummary" ${state.currentSubtopic < ch.subtopics.length - 1 ? '' : 'disabled'} title="Pergi ke ringkasan subtajuk seterusnya">
@@ -2133,7 +2133,7 @@ document.addEventListener('DOMContentLoaded', () => {
           prevSubBtn.innerHTML = `← ${prevCh.title}`;
         } else {
           prevSubBtn.disabled = true;
-          prevSubBtn.innerHTML = `← Permulaan Kitab`;
+          prevSubBtn.innerHTML = `← Permulaan Buku`;
         }
 
         // Check Next
@@ -2146,7 +2146,7 @@ document.addEventListener('DOMContentLoaded', () => {
           nextSubBtn.innerHTML = `${nextCh.title} →`;
         } else {
           nextSubBtn.disabled = true;
-          nextSubBtn.innerHTML = `Tamat Kitab →`;
+          nextSubBtn.innerHTML = `Tamat Buku →`;
         }
       }
 
@@ -3437,7 +3437,7 @@ document.addEventListener('DOMContentLoaded', () => {
           `${quoteText}\n\n` +
           `📚 Sumber: ${chNum} — ${chTitle}\n` +
           `📑 Topik: ${subTitle}\n` +
-          `🌟 Kitab Tanẓīr al-Taghyīr — Syeikh Muhammad Ahmad al-Rasyid\n` +
+          `🌟 Buku Tanẓīr al-Taghyīr — Syeikh Muhammad Ahmad al-Rasyid\n` +
           `🌐 https://najsha97-rgb.github.io/teorisasi-taghyir/`;
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -4247,7 +4247,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const hero = document.createElement('div');
         hero.className = 'extras-hero-card';
         hero.innerHTML = `
-          <h3>🗺️ Peta Konsep, Poster Infografik &amp; ${modules.length} Modul Kitab — Tanẓīr al-Taghyīr</h3>
+          <h3>🗺️ Peta Konsep, Poster Infografik &amp; ${modules.length} Modul Buku — Tanẓīr al-Taghyīr</h3>
           <p>Ringkasan strategik teori perubahan politik Islam karya <strong>Asy-Syeikh Muḥammad Aḥmad al-Rāsyid</strong> merangkumi 9 faktor revolusi, <em>al-silmiyyah</em>, pemuda penekan, super inteligensi kolektif, kerajaan bayangan serta wawasan PBI.</p>
         `;
         container.appendChild(hero);
@@ -4292,7 +4292,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const modHeading = document.createElement('div');
         modHeading.className = 'extras-section-title';
-        modHeading.innerHTML = `<span>📚 ${modules.length} Modul Bahagian Kitab (Epigraf, Mukadimah, Bab 1–6, Khatimah, Epilog &amp; PBI)</span>`;
+        modHeading.innerHTML = `<span>📚 ${modules.length} Modul Bahagian Buku (Epigraf, Mukadimah, Bab 1–6, Khatimah, Epilog &amp; PBI)</span>`;
         container.appendChild(modHeading);
 
         const filterBar = document.createElement('div');
@@ -4466,7 +4466,7 @@ document.addEventListener('DOMContentLoaded', () => {
         hero.className = 'extras-hero-card';
         hero.innerHTML = `
           <h3>🗂️ Nota Kaki Takhrij, Tokoh Ulama &amp; Bibliografi Rujukan</h3>
-          <p>Arkib sumber ilmiah lengkap kitab <em>Tanẓīr al-Taghyīr</em>: ${allFootnotes.length} nota kaki rujukan teks, ${allScholars.length} profil tokoh klasik serta pemikir moden, dan ${allBib.length} kategori bibliografi kitab.</p>
+          <p>Arkib sumber ilmiah lengkap buku <em>Tanẓīr al-Taghyīr</em>: ${allFootnotes.length} nota kaki rujukan teks, ${allScholars.length} profil tokoh klasik serta pemikir moden, dan ${allBib.length} kategori bibliografi kitab.</p>
         `;
         container.appendChild(hero);
 
@@ -4474,7 +4474,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toolbar.className = 'extras-toolbar';
         toolbar.innerHTML = `
           <search class="extras-search-wrap">
-            <label for="arkibSearchInput" class="sr-only">Cari nota kaki, tokoh ulama, atau kitab rujukan</label>
+            <label for="arkibSearchInput" class="sr-only">Cari nota kaki, tokoh ulama, atau kitab/buku rujukan</label>
             <span class="extras-search-icon" aria-hidden="true">🔍</span>
             <input id="arkibSearchInput" type="search" class="hikmah-search-input" placeholder="Cari nombor nota, nama tokoh (cth: al-Juwainī), atau kitab..." value="${escExtrasHtml(extrasState.arkibQuery)}" autocomplete="off" />
           </search>
@@ -4600,7 +4600,7 @@ document.addEventListener('DOMContentLoaded', () => {
           countEl.textContent = `Memaparkan ${totalBooks} karya rujukan merentas ${filteredCats.length} kategori`;
           box.className = 'extras-grid-2';
           if (!filteredCats.length) {
-            box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada kitab atau karya rujukan sepadan.</div>';
+            box.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text-muted);">Tiada kitab atau buku rujukan sepadan.</div>';
             return;
           }
           box.innerHTML = filteredCats.map(cat => `
