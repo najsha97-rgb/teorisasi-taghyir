@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v502_pbi_light-pbi-buku-infaq-v2-softdark2-tb4';
+const CACHE_NAME = 'v502_pbi_light-pbi-buku-infaq-v2-softdark2-tb5';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
