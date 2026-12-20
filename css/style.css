@@ -8761,3 +8761,55 @@ body::before {
   white-space: nowrap;
   border: 0;
 }
+
+/* === TOPBAR_HERITAGE_PATTERN_V1 === */
+
+:root {
+  --tb-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E %3Cpath d='M0 38 H12 M64 38 H76 M38 0 V12 M38 64 V76' stroke='%23a7f3d0' stroke-opacity='0.13' stroke-width='0.85'/%3E %3Cpolygon points='38.00,13.00 41.36,25.44 50.50,16.35 47.19,28.81 59.65,25.50 50.56,34.64 63.00,38.00 50.56,41.36 59.65,50.50 47.19,47.19 50.50,59.65 41.36,50.56 38.00,63.00 34.64,50.56 25.50,59.65 28.81,47.19 16.35,50.50 25.44,41.36 13.00,38.00 25.44,34.64 16.35,25.50 28.81,28.81 25.50,16.35 34.64,25.44' fill='%235eead4' fill-opacity='0.04' stroke='%235eead4' stroke-opacity='0.17' stroke-width='1.0'/%3E %3Cpolygon points='50.50,38.00 48.83,44.25 44.25,48.83 38.00,50.50 31.75,48.83 27.17,44.25 25.50,38.00 27.17,31.75 31.75,27.17 38.00,25.50 44.25,27.17 48.83,31.75' fill='none' stroke='%23fde047' stroke-opacity='0.13' stroke-width='0.9'/%3E %3Ccircle cx='38' cy='38' r='5' fill='none' stroke='%23a7f3d0' stroke-opacity='0.17' stroke-width='0.9'/%3E %3Ccircle cx='0' cy='0' r='9' fill='none' stroke='%23a7f3d0' stroke-opacity='0.13' stroke-width='0.85'/%3E %3Ccircle cx='76' cy='0' r='9' fill='none' stroke='%23a7f3d0' stroke-opacity='0.13' stroke-width='0.85'/%3E %3Ccircle cx='0' cy='76' r='9' fill='none' stroke='%23a7f3d0' stroke-opacity='0.13' stroke-width='0.85'/%3E %3Ccircle cx='76' cy='76' r='9' fill='none' stroke='%23a7f3d0' stroke-opacity='0.13' stroke-width='0.85'/%3E %3C/svg%3E");
+  --tb-frieze-size: 76px 76px;
+  --tb-frieze-opacity: 0.92;
+  --tb-crown: linear-gradient(90deg, rgba(94,234,212,0.12), rgba(250,204,21,0.55), rgba(94,234,212,0.12));
+}
+:root[data-theme="light"],
+body[data-theme="light"],
+[data-theme="light"],
+[data-theme="sepia"],
+body[data-theme="sepia"] {
+  --tb-frieze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E %3Cpath d='M0 38 H12 M64 38 H76 M38 0 V12 M38 64 V76' stroke='%23065f46' stroke-opacity='0.08' stroke-width='0.85'/%3E %3Cpolygon points='38.00,13.00 41.36,25.44 50.50,16.35 47.19,28.81 59.65,25.50 50.56,34.64 63.00,38.00 50.56,41.36 59.65,50.50 47.19,47.19 50.50,59.65 41.36,50.56 38.00,63.00 34.64,50.56 25.50,59.65 28.81,47.19 16.35,50.50 25.44,41.36 13.00,38.00 25.44,34.64 16.35,25.50 28.81,28.81 25.50,16.35 34.64,25.44' fill='%23115e59' fill-opacity='0.025' stroke='%23115e59' stroke-opacity='0.10' stroke-width='1.0'/%3E %3Cpolygon points='50.50,38.00 48.83,44.25 44.25,48.83 38.00,50.50 31.75,48.83 27.17,44.25 25.50,38.00 27.17,31.75 31.75,27.17 38.00,25.50 44.25,27.17 48.83,31.75' fill='none' stroke='%2392400e' stroke-opacity='0.08' stroke-width='0.9'/%3E %3Ccircle cx='38' cy='38' r='5' fill='none' stroke='%23065f46' stroke-opacity='0.10' stroke-width='0.9'/%3E %3Ccircle cx='0' cy='0' r='9' fill='none' stroke='%23065f46' stroke-opacity='0.08' stroke-width='0.85'/%3E %3Ccircle cx='76' cy='0' r='9' fill='none' stroke='%23065f46' stroke-opacity='0.08' stroke-width='0.85'/%3E %3Ccircle cx='0' cy='76' r='9' fill='none' stroke='%23065f46' stroke-opacity='0.08' stroke-width='0.85'/%3E %3Ccircle cx='76' cy='76' r='9' fill='none' stroke='%23065f46' stroke-opacity='0.08' stroke-width='0.85'/%3E %3C/svg%3E");
+  --tb-frieze-opacity: 0.90;
+}
+.app-header {
+  isolation: isolate;
+}
+.app-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--tb-frieze);
+  background-repeat: repeat;
+  background-size: var(--tb-frieze-size);
+  background-position: left center;
+  opacity: var(--tb-frieze-opacity);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.40) 26%, rgba(0, 0, 0, 0.34) 74%, rgba(0, 0, 0, 0.95) 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.40) 26%, rgba(0, 0, 0, 0.34) 74%, rgba(0, 0, 0, 0.95) 100%);
+}
+.app-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--tb-crown);
+  opacity: 0.85;
+}
+@media print {
+  .app-header::before,
+  .app-header::after {
+    display: none !important;
+  }
+}
+/* === END_TOPBAR_HERITAGE_PATTERN_V1 === */
