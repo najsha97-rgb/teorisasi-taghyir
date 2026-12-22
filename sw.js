@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v506_calm1';
+const CACHE_NAME = 'v507_fokus1';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
@@ -6,8 +6,8 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v506_calm1',
-  './js/app.js?v=v501_dwibahasa_r2',
+  './css/style.css?v=v507_fokus1',
+  './js/app.js?v=v507_fokus1',
   './data/tanzir_data.js?v=v501_dwibahasa',
   './data/tanzir_quiz.js?v=v501_dwibahasa',
   './data/tanzir_quotes.js?v=v501_dwibahasa',

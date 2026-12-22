@@ -9156,3 +9156,25 @@ body[data-theme="sepia"] .pwa-credit-footer .pwa-infaq-thanks,
   background: rgba(212, 215, 193, 0.78) !important;
 }
 /* === END_TWO_TONE_MAIN_SIDEBAR_CALM_V4 === */
+/* === STANDARD_FOCUS_MODE_V1 === */
+body.focus-mode .app-sidebar,
+body.focus-mode .app-header .layer-switcher,
+body.focus-mode .hero-card,
+body.focus-mode .hikmah-hero-card,
+body.focus-mode .pwa-credit-footer {
+  display: none !important;
+}
+body.focus-mode .app-content,
+body.focus-mode .main-content,
+body.focus-mode .content-shell {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 980px !important;
+  margin-inline: auto !important;
+}
+#focusModeBtn.active {
+  background: #0f766e !important;
+  color: #ffffff !important;
+  border-color: #14b8a6 !important;
+}
+/* === END_STANDARD_FOCUS_MODE_V1 === */
