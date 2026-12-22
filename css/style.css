@@ -7014,14 +7014,15 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url('../images/hero-bg-dark.jpg') center top / cover no-repeat;
-  opacity: 0.62;
-  filter: saturate(1.04) brightness(0.95);
+  background: url('../images/hero-bg-dark.jpg') center 42% / cover no-repeat;
+  opacity: 0.72;
+  filter: saturate(1.06) brightness(0.96);
 }
 [data-theme="light"] body::before {
   background-image: url('../images/hero-bg.jpg');
-  opacity: 0.50;
-  filter: none;
+  background-position: center 42%;
+  opacity: 0.56;
+  filter: saturate(1.03);
 }
 .app-sidebar {
   background: color-mix(in srgb, var(--bg-sidebar) 88%, transparent);
@@ -9027,16 +9028,16 @@ body[data-theme="sepia"] .pwa-credit-footer .pwa-infaq-thanks,
 /* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
 
 /* === TWO_TONE_MAIN_SIDEBAR_CALM_V4 (Midnight Indigo-Slate + Muted Forest Moss) === */
-/* Dark Theme: Calm Midnight Indigo-Slate Main vs Muted Forest Moss Sidebar */
+/* Dark Theme: Calm Midnight Indigo-Slate Main vs Muted Forest Moss Sidebar (Masjid Sultan Salahuddin Senja) */
 :root:not([data-theme="light"]):not([data-theme="sepia"]) {
-  --bg-app: #151c2e;
-  --bg-sidebar: #16342c;
-  --bg-card: rgba(26, 36, 62, 0.92);
-  --bg-card-hover: rgba(34, 46, 78, 0.94);
-  --bg-header: rgba(20, 32, 50, 0.92);
-  --bg-input: #1b2844;
-  --border-subtle: rgba(142, 168, 224, 0.22);
-  --border-card: rgba(142, 168, 224, 0.16);
+  --bg-app: #12192b;
+  --bg-sidebar: #143029;
+  --bg-card: rgba(22, 32, 56, 0.91);
+  --bg-card-hover: rgba(30, 42, 72, 0.94);
+  --bg-header: rgba(18, 28, 46, 0.92);
+  --bg-input: #182440;
+  --border-subtle: rgba(142, 168, 224, 0.24);
+  --border-card: rgba(229, 193, 98, 0.20);
 }
 :root:not([data-theme="light"]):not([data-theme="sepia"]) .app-header,
 [data-theme="dark"] .app-header {
