@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v507_fokus1';
+const CACHE_NAME = 'v507_fokus1-infaqmodal';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
