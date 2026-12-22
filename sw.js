@@ -1,4 +1,4 @@
-const CACHE_NAME = 'v502_pbi_light-pbi-buku-infaq-v2-softdark2-tb5';
+const CACHE_NAME = 'v506_calm1';
 const ASSETS_TO_CACHE = [
   './images/qr-infaq-duitnow.jpg',
   './',
@@ -6,7 +6,7 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './images/hero-bg.jpg',
   './images/hero-bg-dark.jpg',
-  './css/style.css?v=v502_pbi_light_sd2',
+  './css/style.css?v=v506_calm1',
   './js/app.js?v=v501_dwibahasa_r2',
   './data/tanzir_data.js?v=v501_dwibahasa',
   './data/tanzir_quiz.js?v=v501_dwibahasa',

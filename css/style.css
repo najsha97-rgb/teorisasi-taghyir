@@ -9025,3 +9025,134 @@ body[data-theme="sepia"] .pwa-credit-footer .pwa-infaq-thanks,
   }
 }
 /* === END_FOOTER_SPLIT_TRANSPARENT_QR_V1 === */
+
+/* === TWO_TONE_MAIN_SIDEBAR_CALM_V4 (Midnight Indigo-Slate + Muted Forest Moss) === */
+/* Dark Theme: Calm Midnight Indigo-Slate Main vs Muted Forest Moss Sidebar */
+:root:not([data-theme="light"]):not([data-theme="sepia"]) {
+  --bg-app: #151c2e;
+  --bg-sidebar: #16342c;
+  --bg-card: rgba(26, 36, 62, 0.92);
+  --bg-card-hover: rgba(34, 46, 78, 0.94);
+  --bg-header: rgba(20, 32, 50, 0.92);
+  --bg-input: #1b2844;
+  --border-subtle: rgba(142, 168, 224, 0.22);
+  --border-card: rgba(142, 168, 224, 0.16);
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-header,
+[data-theme="dark"] .app-header {
+  background: linear-gradient(90deg, rgba(22, 32, 56, 0.94) 0%, rgba(19, 44, 38, 0.94) 100%) !important;
+  border-bottom: 1px solid rgba(142, 168, 224, 0.20) !important;
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .hero-card,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .hikmah-hero-card,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .reader-container,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .summary-container,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .chapter-summary-card,
+[data-theme="dark"] .hero-card,
+[data-theme="dark"] .hikmah-hero-card,
+[data-theme="dark"] .reader-container,
+[data-theme="dark"] .summary-container,
+[data-theme="dark"] .chapter-summary-card {
+  background: linear-gradient(155deg, rgba(26, 36, 62, 0.93) 0%, rgba(19, 28, 50, 0.96) 100%) !important;
+  border: 1px solid rgba(142, 168, 224, 0.22) !important;
+  border-radius: 18px;
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .reader-container,
+[data-theme="dark"] .reader-container,
+[data-theme="light"] .reader-container,
+[data-theme="sepia"] .reader-container {
+  padding: 1.4rem 1.65rem;
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-sidebar,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-sidebar.open-mobile,
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-sidebar.open,
+[data-theme="dark"] .app-sidebar,
+[data-theme="dark"] .app-sidebar.open-mobile,
+[data-theme="dark"] .app-sidebar.open {
+  background: linear-gradient(180deg, rgba(22, 52, 44, 0.96) 0%, rgba(17, 41, 35, 0.98) 100%) !important;
+  border-right: 1px solid rgba(102, 196, 162, 0.24) !important;
+  color: #ebf5f1 !important;
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-sidebar .search-box-wrap,
+[data-theme="dark"] .app-sidebar .search-box-wrap {
+  background: rgba(15, 38, 32, 0.80) !important;
+  border-bottom: 1px solid rgba(102, 196, 162, 0.20) !important;
+}
+:root:not([data-theme="light"]):not([data-theme="sepia"]) .app-sidebar .search-input,
+[data-theme="dark"] .app-sidebar .search-input {
+  background: rgba(11, 28, 24, 0.86) !important;
+  border-color: rgba(102, 196, 162, 0.26) !important;
+  color: #f3faf7 !important;
+}
+
+/* Light Theme: Warm Alabaster Ivory Main vs Soft Jade-Eucalyptus Sidebar */
+[data-theme="light"] {
+  --bg-app: #f3f5f8;
+  --bg-sidebar: #dcece4;
+  --bg-card: #fffdf9;
+  --bg-card-hover: #f5f7fc;
+  --bg-header: rgba(244, 246, 251, 0.94);
+  --bg-input: #e2ebe6;
+  --border-subtle: rgba(67, 56, 162, 0.20);
+  --border-card: rgba(67, 56, 162, 0.15);
+}
+[data-theme="light"] .app-header {
+  background: linear-gradient(90deg, rgba(245, 247, 252, 0.95) 0%, rgba(233, 242, 238, 0.95) 100%) !important;
+  border-bottom: 1px solid rgba(67, 56, 162, 0.18) !important;
+}
+[data-theme="light"] .hero-card,
+[data-theme="light"] .hikmah-hero-card,
+[data-theme="light"] .reader-container,
+[data-theme="light"] .summary-container,
+[data-theme="light"] .chapter-summary-card {
+  background: linear-gradient(155deg, rgba(255, 253, 249, 0.97) 0%, rgba(246, 248, 254, 0.96) 100%) !important;
+  border: 1px solid rgba(67, 56, 162, 0.18) !important;
+  border-radius: 18px;
+}
+[data-theme="light"] .app-sidebar,
+[data-theme="light"] .app-sidebar.open-mobile,
+[data-theme="light"] .app-sidebar.open {
+  background: linear-gradient(180deg, rgba(217, 236, 227, 0.97) 0%, rgba(205, 228, 217, 0.98) 100%) !important;
+  border-right: 1px solid rgba(5, 150, 105, 0.22) !important;
+  color: #0b3024 !important;
+}
+[data-theme="light"] .app-sidebar .search-box-wrap {
+  background: rgba(198, 222, 211, 0.78) !important;
+  border-bottom: 1px solid rgba(5, 150, 105, 0.18) !important;
+}
+[data-theme="light"] .app-sidebar .search-input {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(5, 150, 105, 0.24) !important;
+  color: #0b3024 !important;
+}
+
+/* Sepia Theme: Warm Cream Main vs Sage-Sandstone Sidebar */
+[data-theme="sepia"] .hero-card,
+[data-theme="sepia"] .hikmah-hero-card,
+[data-theme="sepia"] .reader-container,
+[data-theme="sepia"] .summary-container,
+[data-theme="sepia"] .chapter-summary-card,
+[data-theme="light"][data-surface="sepia"] .hero-card,
+[data-theme="light"][data-surface="sepia"] .hikmah-hero-card,
+[data-theme="light"][data-surface="sepia"] .reader-container,
+[data-theme="light"][data-surface="sepia"] .summary-container,
+[data-theme="light"][data-surface="sepia"] .chapter-summary-card {
+  background: linear-gradient(155deg, rgba(252, 248, 236, 0.98) 0%, rgba(247, 240, 222, 0.97) 100%) !important;
+  border: 1px solid rgba(161, 118, 52, 0.28) !important;
+  border-radius: 18px;
+}
+[data-theme="sepia"] .app-sidebar,
+[data-theme="sepia"] .app-sidebar.open-mobile,
+[data-theme="sepia"] .app-sidebar.open,
+[data-theme="light"][data-surface="sepia"] .app-sidebar,
+[data-theme="light"][data-surface="sepia"] .app-sidebar.open-mobile,
+[data-theme="light"][data-surface="sepia"] .app-sidebar.open {
+  background: linear-gradient(180deg, rgba(226, 228, 208, 0.97) 0%, rgba(215, 218, 196, 0.98) 100%) !important;
+  border-right: 1px solid rgba(90, 115, 76, 0.26) !important;
+  color: #212b1b !important;
+}
+[data-theme="sepia"] .app-sidebar .search-box-wrap,
+[data-theme="light"][data-surface="sepia"] .app-sidebar .search-box-wrap {
+  background: rgba(212, 215, 193, 0.78) !important;
+}
+/* === END_TWO_TONE_MAIN_SIDEBAR_CALM_V4 === */
